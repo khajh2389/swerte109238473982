@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swerte10 H5 demo</title>
+<meta name="claude:search" content="A clickable mobile H5 demo of Swerte10, a prize-draw app where each entry costs 10 pesos and every round fills up before a verifiable draw. You can sign in through an e-wallet, join a round, watch the draw, verify the result, claim or cash out a prize, invite friends for free entries and set spending limits. It looks like a phone app with a blue header, prize cards with progress bars and a bottom tab bar. Similar to one-peso treasure hunt or raffle apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--brand:#2340d9;--brand2:#1a2fa8;--sun:#ffcf33;--ok:#12a150;--bad:#d4372c;
+--bg:light-dark(#2340d9,#0b1033);
+--surface:light-dark(#ffffff,#10142c);
+--muted:light-dark(#f2f3f7,#191e3a);
+--line:light-dark(#e3e5ee,#2a3054);
+--ink:light-dark(#121527,#eef0ff);
+--sub:light-dark(#5b6178,#a8aecb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input{font:inherit;font-size:16px}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:0 16px}
+.guide{max-width:340px;color:#fff;display:none}
+.guide h1{font-size:40px;line-height:1.05;margin:0 0 12px;font-weight:800}
+.guide p{margin:0 0 20px;opacity:.85}
+.guide ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.guide li button{width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.guide li button:hover{background:rgba(255,255,255,.2)}
+.guide small{display:block;margin-top:16px;opacity:.7;font-size:13px}
+.phone{width:100%;height:100%;background:var(--surface);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:900px){.guide{display:block}.phone{width:390px;height:min(820px,calc(100% - 40px));border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.35);border:10px solid #0d1026}}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+.top{background:var(--brand);color:#fff;padding:14px 16px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3}
+.top .ttl{font-weight:800;font-size:18px;flex:1}
+.logo{font-weight:800;font-size:20px;flex:1}.logo b{color:var(--sun)}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+.pad{padding:16px}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0)}
+.nav button{padding:8px 0 10px;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--sub);font-weight:600;min-height:56px}
+.nav button.on{color:var(--brand)}
+:root[data-theme=dark] .nav button.on{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav button.on{color:var(--sun)}}
+.nav svg{width:24px;height:24px}
+.hero{background:var(--brand);color:#fff;padding:0 16px 20px}
+.herocard{background:var(--brand2);border-radius:20px;padding:16px;display:grid;grid-template-columns:1fr 132px;gap:8px;align-items:center}
+.herocard h2{font-size:24px;line-height:1.1;margin:4px 0 6px}
+.herocard p{margin:0 0 10px;font-size:14px;opacity:.85}
+.tag{display:inline-block;background:var(--sun);color:#1b1400;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
+.cats button{flex:none;padding:8px 14px;border-radius:999px;background:var(--muted);font-size:14px;font-weight:700;min-height:40px}
+.cats button.on{background:var(--ink);color:var(--surface)}
+.ticker{margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:var(--muted);font-size:13px;color:var(--sub);display:flex;gap:8px;align-items:center}
+.ticker b{color:var(--ink)}
+.list{display:grid;gap:12px;padding:12px 16px 20px}
+.card{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:18px;text-align:left;width:100%;background:var(--surface)}
+.art{border-radius:14px;display:grid;place-items:center;aspect-ratio:1}
+.art svg{width:86%;height:86%}
+.card h3{margin:0;font-size:16px;line-height:1.25}
+.alt{font-size:13px;color:var(--sub);margin:2px 0 8px}
+.bar{height:8px;border-radius:99px;background:var(--muted);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.hero .bar{background:rgba(255,255,255,.2)}.hero .bar i{background:var(--sun)}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:6px;gap:8px}
+.meta b{color:var(--ink)}
+.hero .meta,.hero .meta b{color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:16px;padding:0 16px}
+.btn.sun{background:var(--sun);color:#1b1400}
+.btn.ghost{background:var(--muted);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--sub)}
+.dart{margin:0 16px;border-radius:24px;aspect-ratio:16/10;display:grid;place-items:center}
+.dart svg{height:84%}
+.dh{padding:16px 16px 0}
+.dh h2{margin:0;font-size:26px;line-height:1.1}
+.box{margin:12px 16px 0;padding:14px;border-radius:16px;background:var(--muted)}
+.box h4{margin:0 0 6px;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
+.row span:first-child{color:var(--sub)}
+.row b{text-align:right}
+.hash{font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-wrap:anywhere;color:var(--ink)}
+.lock{display:flex;gap:10px;align-items:center}
+.lock .ico{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.sticky{position:sticky;bottom:0;background:var(--surface);padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:2}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.codes span{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.codes span.w{background:var(--sun);color:#1b1400;border-color:var(--sun);font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(5,8,25,.55);z-index:10;display:flex;align-items:flex-end}
+.sheet{background:var(--surface);width:100%;border-radius:24px 24px 0 0;padding:8px 16px 20px;max-height:92%;overflow-y:auto}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;margin:14px 0}
+.stepper button{height:52px;border-radius:14px;background:var(--muted);font-size:24px;font-weight:800}
+.stepper output{text-align:center;font-size:32px;font-weight:800}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.picks button{min-height:44px;border-radius:12px;background:var(--muted);font-weight:700;font-size:14px}
+.picks button.on{background:var(--brand);color:#fff}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);margin-bottom:10px;text-align:left}
+.opt.on{border-color:var(--brand)}
+.opt .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.on .r{border:7px solid var(--brand)}
+.opt div{flex:1}
+.opt b{display:block}
+.welcome{min-height:100%;background:var(--brand);color:#fff;display:flex;flex-direction:column;padding:24px 20px 20px}
+.welcome .big{flex:1;display:grid;place-items:center}
+.welcome h1{font-size:40px;line-height:1.05;margin:0 0 10px;font-weight:800}
+.welcome h1 b{color:var(--sun)}
+.welcome p{margin:0 0 20px;opacity:.9}
+.welcome small{display:block;text-align:center;margin-top:12px;font-size:13px;opacity:.8}
+.checks{display:grid;gap:10px;margin:16px 0}
+.checks div{display:flex;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--muted);font-weight:600}
+.checks i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-style:normal;font-size:14px;background:var(--line)}
+.checks i.ok{background:var(--ok);color:#fff}
+.drawwrap{min-height:100%;background:var(--brand);color:#fff;padding:20px 16px;display:flex;flex-direction:column;gap:16px}
+.drawwrap h2{margin:0;font-size:24px;line-height:1.15}
+.stages{display:grid;gap:8px}
+.stages div{display:flex;gap:10px;align-items:center;font-size:15px;opacity:.55}
+.stages div.on{opacity:1;font-weight:700}
+.stages i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.stages div.done i{background:var(--sun);color:#1b1400}
+.roller{background:var(--brand2);border-radius:24px;padding:28px 16px;text-align:center}
+.roller .num{font-size:44px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.roller .lbl{font-size:14px;opacity:.8}
+.verified{display:inline-flex;gap:6px;align-items:center;background:var(--sun);color:#1b1400;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin-top:10px}
+.youwon{background:var(--sun);color:#1b1400;border-radius:20px;padding:16px;text-align:center}
+.youwon h3{margin:0;font-size:26px}
+.res{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px}
+.res .art{width:56px}
+.res h4{margin:0;font-size:15px}
+.link{color:var(--brand);font-weight:700;font-size:14px;padding:8px 0}
+:root[data-theme=dark] .link{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .link{color:var(--sun)}}
+.bal{background:var(--brand);color:#fff;padding:8px 16px 22px}
+.bal .amt{font-size:40px;font-weight:800;line-height:1.1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tx{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tx small{display:block;color:var(--sub);font-size:13px}
+.tx b.p{color:var(--ok)}
+.menu{display:grid}
+.menu button{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;text-align:left;min-height:52px}
+.menu button span{color:var(--sub);font-weight:500;font-size:14px}
+.prof{display:flex;gap:12px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;background:var(--sun);color:#1b1400;display:grid;place-items:center;font-weight:800;font-size:22px}
+.badge{display:inline-block;background:rgba(18,161,80,.15);color:var(--ok);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.meter{display:flex;gap:6px;margin:12px 0}
+.meter i{flex:1;height:10px;border-radius:9px;background:var(--muted)}
+.meter i.on{background:var(--sun)}
+.field{display:grid;gap:6px;margin-bottom:12px;font-size:14px;font-weight:600}
+.field input{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);min-height:48px}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--surface);padding:12px 14px;border-radius:14px;font-weight:600;font-size:14px;z-index:20;text-align:center}
+.rg{font-size:12px;color:var(--sub);text-align:center;padding:4px 16px 16px}
+.warnbox{background:rgba(212,55,44,.1);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+.demo{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.vstep{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vstep i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;background:var(--muted);font-size:13px}
+.vstep i.ok{background:var(--ok);color:#fff}
+.vstep i.no{background:var(--bad);color:#fff}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="guide">
+    <h1>Swerte10 H5 demo</h1>
+    <p>₱10 per entry, real prizes, verifiable draws. Jump to any core flow:</p>
+    <ol id="guide"></ol>
+    <small>Demo build for internal review. Sample data, no real money, payments simulated.</small>
+  </aside>
+  <div class="phone" id="phone"><div class="scr" id="scr"></div><nav class="nav" id="nav"></nav></div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const rnd=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+const sha=async d=>hex(await crypto.subtle.digest('SHA-256',typeof d==='string'?enc.encode(d):d));
+const hmac=async(k,m)=>{const key=await crypto.subtle.importKey('raw',unhex(k),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await crypto.subtle.sign('HMAC',key,enc.encode(m)))};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const peso=n=>'₱'+Math.round(n).toLocaleString('en-US');
+const C0=10000000, code=n=>C0+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES=['Ma***a S.','Jo***h D.','Ri***o B.','An***a L.','Ke***n T.','Cr***l P.','Ma***k V.','Je***n G.','Ro***e C.','Da***l M.','Ai***a F.','Ra***l N.','Li***a Q.','Ar***r E.'];
+const BG={ride:'#ffe7a8',phone:'#d9e1ff',rice:'#ffe2cf',cash:'#d6f2df',tv:'#e5dcff',load:'#d3f0f5',buds:'#ffd9e4'};
+
+const ART={
+ride:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="48" ry="5" fill="#0002"/><circle cx="28" cy="72" r="14" fill="#1d2140"/><circle cx="28" cy="72" r="6" fill="#c9cede"/><circle cx="92" cy="72" r="14" fill="#1d2140"/><circle cx="92" cy="72" r="6" fill="#c9cede"/><path d="M22 66 Q30 44 52 46 L76 46 Q86 40 90 30 L98 30 L94 50 Q100 60 92 66 Z" fill="#d93a2b"/><path d="M52 46 L76 46 Q78 56 70 62 L40 62 Q38 52 52 46Z" fill="#b22b1f"/><rect x="40" y="38" width="28" height="8" rx="4" fill="#1d2140"/><path d="M90 30 L84 14 L90 12 L98 28Z" fill="#1d2140"/><rect x="80" y="10" width="16" height="5" rx="2" fill="#1d2140"/><circle cx="99" cy="44" r="4" fill="#ffcf33"/></svg>`,
+phone:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="30" ry="4" fill="#0002"/><rect x="36" y="6" width="48" height="84" rx="9" fill="#1d2140"/><rect x="40" y="12" width="40" height="72" rx="5" fill="url(#g1)"/><circle cx="60" cy="15" r="1.8" fill="#000"/><circle cx="52" cy="40" r="9" fill="#ffcf3399"/><rect x="46" y="62" width="28" height="4" rx="2" fill="#fff9"/><rect x="50" y="70" width="20" height="3" rx="1.5" fill="#fff6"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6bff"/><stop offset="1" stop-color="#9a5bff"/></linearGradient></defs></svg>`,
+rice:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="36" ry="5" fill="#0002"/><path d="M30 30 Q26 60 30 86 Q60 94 90 86 Q94 60 90 30 Z" fill="#f4ead6"/><path d="M30 30 Q60 22 90 30 L86 22 Q60 14 34 22Z" fill="#e2d3b4"/><path d="M38 20 Q60 4 82 20" stroke="#c4a979" stroke-width="3" fill="none"/><rect x="38" y="46" width="44" height="24" rx="4" fill="#2340d9"/><text x="60" y="62" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">25 kg</text><path d="M84 32 Q90 60 86 86" stroke="#0001" stroke-width="6" fill="none"/></svg>`,
+cash:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="44" ry="5" fill="#0002"/><rect x="18" y="52" width="84" height="30" rx="4" fill="#2f9a5f"/><rect x="22" y="42" width="84" height="30" rx="4" fill="#3db574"/><rect x="14" y="32" width="84" height="30" rx="4" fill="#5ccc8c"/><circle cx="56" cy="47" r="9" fill="#fff8"/><text x="56" y="51" font-size="11" font-weight="800" fill="#1e6b40" text-anchor="middle" font-family="sans-serif">₱</text><rect x="20" y="38" width="10" height="4" rx="2" fill="#fff8"/><rect x="82" y="52" width="10" height="4" rx="2" fill="#fff8"/></svg>`,
+tv:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="34" ry="4" fill="#0002"/><rect x="10" y="14" width="100" height="62" rx="6" fill="#1d2140"/><rect x="15" y="19" width="90" height="52" rx="3" fill="url(#g2)"/><path d="M15 60 L45 40 L62 54 L80 36 L105 58 L105 71 L15 71Z" fill="#ffffff44"/><circle cx="88" cy="32" r="6" fill="#ffcf33"/><rect x="44" y="78" width="32" height="5" rx="2" fill="#1d2140"/><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36c2e8"/><stop offset="1" stop-color="#2340d9"/></linearGradient></defs></svg>`,
+load:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="28" ry="4" fill="#0002"/><path d="M38 10 L74 10 L86 22 L86 84 Q86 88 82 88 L38 88 Q34 88 34 84 L34 14 Q34 10 38 10Z" fill="#2340d9"/><rect x="44" y="38" width="32" height="28" rx="4" fill="#ffcf33"/><path d="M52 38 V66 M60 38 V66 M68 38 V66 M44 52 H76" stroke="#c99a00" stroke-width="2"/><path d="M48 24 q12 -8 24 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M53 29 q7 -4 14 0" stroke="#fff" stroke-width="3" fill="none"/></svg>`,
+buds:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="34" ry="5" fill="#0002"/><rect x="26" y="44" width="68" height="40" rx="18" fill="#fff"/><rect x="26" y="44" width="68" height="40" rx="18" fill="none" stroke="#0002"/><path d="M42 20 q12 0 12 14 v16 h-8 v-12 q-10 0 -10 -9 q0 -9 6 -9z" fill="#f1f2f8"/><path d="M78 20 q-12 0 -12 14 v16 h8 v-12 q10 0 10 -9 q0 -9 -6 -9z" fill="#f1f2f8"/><circle cx="60" cy="64" r="3" fill="#12a150"/></svg>`};
+const art=(k,cls='art')=>`<div class="${cls}" style="background:${BG[k]}">${ART[k]}</div>`;
+const IC={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+results:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>',
+invite:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9C10 4 6 5 7 8s5 1 5 1 4 2 5-1-3-4-5 1"/></svg>',
+wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/></svg>',
+me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg>',
+lock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+
+const PRIZES=[
+ {k:'ride',name:'125cc scooter',cash:95000,cat:'Rides',total:11875,sold:9120,round:7},
+ {k:'phone',name:'Flagship smartphone',cash:64000,cat:'Gadgets',total:8000,sold:6410,round:12},
+ {k:'cash',name:'₱500 cash',cash:500,cat:'Cash',total:63,sold:52,round:241,cashOnly:1},
+ {k:'rice',name:'Rice, 25 kg',cash:1600,cat:'Essentials',total:200,sold:168,round:413},
+ {k:'tv',name:'55-inch smart TV',cash:28000,cat:'Gadgets',total:3500,sold:1240,round:21},
+ {k:'load',name:'₱300 load and data',cash:300,cat:'Essentials',total:38,sold:20,round:388,cashOnly:1}];
+
+let S=null;const D={};
+const fill=(p,target)=>{while(p.sold<target){const q=Math.min(1+Math.floor(Math.random()*8),target-p.sold);p.ent.push({s:p.sold+1,e:p.sold+q,u:pick(NAMES)});p.sold+=q}};
+const listStr=p=>p.ent.map(r=>`${r.s}-${r.e}:${r.u}`).join('\n');
+async function newPeriod(t,round,sold){const seed=rnd(32);const p={id:t.k+'-'+round,k:t.k,name:t.name,cash:t.cash,cat:t.cat,total:t.total,round,cashOnly:!!t.cashOnly,sold:0,ent:[],seed,commit:await sha(unhex(seed)),st:'open'};fill(p,sold);return p}
+async function draw(p,entropy){p.eh=await sha(listStr(p));p.entropy=entropy||rnd(32);p.drand=p.drand||5412000+Math.floor(Math.random()*90000);p.h=await hmac(p.seed,`${p.id}|${p.eh}|${p.entropy}`);p.win=Number(BigInt('0x'+p.h)%BigInt(p.total))+1;const r=p.ent.find(x=>p.win>=x.s&&p.win<=x.e);p.winner=r?r.u:'?';p.st='drawn';return p}
+async function init(){
+ S={scr:'welcome',tab:'home',cat:'All',bal:0,free:3,firstDep:true,txns:[{t:'Welcome gift',d:'3 free entries',a:0}],periods:[],results:[],wins:[],boost:1,limit:5000,spent:0,brk:null,ov:null,sh:null,qty:5,pay:'bal',topAmt:500,claimOpt:'cash'};
+ for(const t of PRIZES)S.periods.push(await newPeriod(t,t.round,t.sold));
+ const old=[{k:'cash',name:'₱1,000 cash',cash:1000,total:125,round:1187,cashOnly:1},{k:'buds',name:'Wireless earbuds',cash:3200,total:400,round:98}];
+ for(const t of old){const p=await newPeriod(t,t.round,t.total);await draw(p);p.at='Today, 2:14 PM';S.results.push(p)}
+ // a past round the demo user won, for the claim flow
+ const rt={k:'rice',name:'Rice, 25 kg',cash:1600,total:200,round:411};
+ let p;for(let i=0;i<400;i++){p=await newPeriod(rt,rt.round,0);fill(p,80);p.ent.push({s:81,e:100,u:'you'});p.sold=100;fill(p,200);await draw(p);if(p.winner==='you')break}
+ p.at='Yesterday, 8:40 PM';S.results.push(p);S.wins.push({id:p.id,name:p.name,k:p.k,cash:p.cash,code:code(p.win),st:'pending'});
+}
+
+const per=id=>S.periods.find(p=>p.id===id)||S.results.find(p=>p.id===id);
+const mine=p=>p.ent.filter(r=>r.u==='you');
+const mineN=p=>mine(p).reduce((a,r)=>a+r.e-r.s+1,0);
+const cap=p=>Math.max(1,Math.floor(p.total*0.2));
+const pct=p=>Math.min(100,Math.round(p.sold/p.total*100));
+const shortH=h=>h.slice(0,8)+'…'+h.slice(-6);
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#phone').appendChild(t);setTimeout(()=>t.remove(),2200)}
+function go(scr,extra){Object.assign(S,{scr,sh:null},extra||{});render();$('#scr').scrollTop=0}
+
+function top(title,back){return `<header class="top">${back?`<button class="back" data-a="back" aria-label="Back">${IC.back}</button>`:''}${title?`<div class="ttl">${title}</div>`:`<div class="logo">Swerte<b>10</b></div>`}<span class="chip">${peso(S.bal)}</span></header>`}
+function card(p){return `<button class="card" data-a="open" data-id="${p.id}">${art(p.k)}<div><h3>${esc(p.name)}</h3><div class="alt">${p.cashOnly?'Cash prize':'or '+peso(p.cash)+' cash'} · Round ${p.round}</div><div class="bar"><i style="width:${pct(p)}%"></i></div><div class="meta"><span><b>${(p.total-p.sold).toLocaleString()}</b> entries left</span><span>₱10 / entry</span></div></div></button>`}
+
+function vHome(){
+ const h=S.periods[0];const cats=['All','Cash','Gadgets','Rides','Essentials'];
+ const list=S.periods.slice(1).filter(p=>S.cat==='All'||p.cat===S.cat);
+ const last=S.results[S.results.length-1];
+ return top()+`<section class="hero"><button class="herocard" data-a="open" data-id="${h.id}" style="width:100%;text-align:left;color:#fff"><div><span class="tag">Big prize</span><h2>${esc(h.name)}</h2><p>or ${peso(h.cash)} cash · Round ${h.round}</p><div class="bar"><i style="width:${pct(h)}%"></i></div><div class="meta"><span><b>${pct(h)}%</b> filled</span><span>₱10 / entry</span></div></div>${art(h.k)}</button></section>
+ <div class="cats">${cats.map(c=>`<button class="${S.cat===c?'on':''}" data-a="cat" data-c="${c}">${c}</button>`).join('')}</div>
+ <div class="ticker">Latest: <b>${esc(last.winner==='you'?'You':last.winner)}</b> won ${esc(last.name)} · code ${code(last.win)}</div>
+ <div class="list">${list.map(card).join('')||'<p class="small">No rounds in this category right now.</p>'}</div>
+ <p class="rg">21+ only. Gambling can be addictive. Play responsibly. Sample data for demo.</p>`}
+
+function vDetail(){
+ const p=per(S.pid);const my=mine(p);const n=mineN(p);
+ return top('Round '+p.round,1)+`<div style="height:12px"></div>${art(p.k,'dart')}
+ <div class="dh"><h2>${esc(p.name)}</h2><div class="alt" style="font-size:15px">${p.cashOnly?'Cash prize, paid to your balance':'Winner chooses the prize or '+peso(p.cash)+' cash'}</div>
+ <div class="bar" style="height:10px"><i style="width:${pct(p)}%"></i></div><div class="meta"><span><b>${p.sold.toLocaleString()}</b> / ${p.total.toLocaleString()} entries</span><span><b>${(p.total-p.sold).toLocaleString()}</b> left</span></div></div>
+ <div class="box"><div class="lock"><span class="ico">${IC.lock}</span><div><b>Secret code locked</b><div class="hash">${shortH(p.commit)}</div></div></div><p class="small" style="margin:8px 0 0">Fixed before sales started and can't be changed. It is revealed after the draw so anyone can check the result.</p><button class="link" data-a="how">How the winner is picked</button></div>
+ <div class="box"><h4>Round rules</h4><div class="row"><span>Price</span><b>₱10 per entry</b></div><div class="row"><span>Total entries</span><b>${p.total.toLocaleString()}</b></div><div class="row"><span>Max per player</span><b>${cap(p).toLocaleString()} entries</b></div><div class="row"><span>Chance per entry</span><b>1 in ${p.total.toLocaleString()}</b></div><div class="row"><span>If not filled in 72 h</span><b>Full refund</b></div></div>
+ <div class="box"><h4>My entries</h4>${n?`<p class="small" style="margin:0">${n} entries · chance ${(n/p.total*100).toFixed(2)}%</p><div class="codes">${my.slice(-6).map(r=>`<span>${code(r.s)}${r.e>r.s?'–'+code(r.e):''}</span>`).join('')}</div>`:'<p class="small" style="margin:0">You have no entries in this round yet.</p>'}</div>
+ ${n?`<div class="pad"><button class="btn ghost" data-a="sim">Simulate other players to fill the round</button><p class="demo">Demo control: sells the remaining entries so you can watch the draw.</p></div>`:'<div style="height:16px"></div>'}
+ <div class="sticky"><div style="flex:1"><b>₱10</b> <span class="small">/ entry</span><div class="small">${S.free} free entries available</div></div><button class="btn" style="width:auto;padding:0 28px" data-a="join">Join round</button></div>`}
+
+function vDraw(){
+ const p=per(S.pid);const d=S.dr||{};const st=d.stage||0;
+ const stages=['Sold out, entry list frozen','Waiting for public random number','Calculating lucky number','Result published'];
+ let body='';
+ if(st<3)body=`<div class="roller"><div class="lbl">${st<2?'Lucky number':'Drawing…'}</div><div class="num" id="rnum">${st<2?'— — — —':code(1+Math.floor(Math.random()*p.total))}</div><div class="lbl" style="margin-top:6px">${st===1?'drand round #'+(p.drand||'5,4xx,xxx')+' arriving…':'&nbsp;'}</div></div>`;
+ else{const won=p.winner==='you';body=`<div class="roller"><div class="lbl">Lucky number</div><div class="num">${code(p.win)}</div><span class="verified">✓ Verified</span></div>${won?`<div class="youwon"><h3>You won!</h3><p style="margin:6px 0 12px">${esc(p.name)} is yours. Choose the prize or cash.</p><button class="btn" data-a="claimNow">Claim prize</button></div>`:`<div class="roller" style="padding:16px"><div class="lbl">Winner</div><div style="font-size:22px;font-weight:800">${esc(p.winner)}</div><div class="lbl">You held ${mineN(p)} of ${p.total} entries. Not this time.</div></div>`}<button class="btn sun" data-a="verify" data-id="${p.id}">Verify it yourself</button><button class="btn" style="background:rgba(255,255,255,.16)" data-a="home">Back to home</button>`}
+ return `<div class="drawwrap"><div style="display:flex;gap:10px;align-items:center"><button class="back" data-a="home" aria-label="Close">${IC.back}</button><span style="font-weight:700">Live draw · Round ${p.round}</span></div><h2>${esc(p.name)}</h2>
+ <div class="stages">${stages.map((s,i)=>`<div class="${i<st||st===3?'done on':i===st?'on':''}"><i>${i<st||st===3?'✓':st===i?'<span class="spin" style="width:16px;height:16px;border-width:2px"></span>':i+1}</i>${s}</div>`).join('')}</div>${body}</div>`}
+
+function vResults(){
+ return top('Results')+`<div class="list">${[...S.results].reverse().map(p=>`<div class="res">${art(p.k)}<div><h4>${esc(p.name)}</h4><div class="small">Round ${p.round} · ${p.at||'Just now'}</div><div class="small">Code <b style="color:var(--ink)">${code(p.win)}</b> · ${p.winner==='you'?'<b style="color:var(--ok)">You won</b>':esc(p.winner)}</div></div><button class="link" data-a="verify" data-id="${p.id}">Verify</button></div>`).join('')}</div><p class="rg">Every result can be re-checked on your own phone. Sample data for demo.</p>`}
+
+function vInvite(){
+ const n=S.boost;
+ return top('Invite friends')+`<div class="pad"><div class="box" style="margin:0;background:var(--brand);color:#fff"><h4 style="font-size:20px">Get free entries</h4><p style="margin:0 0 6px;opacity:.9">Each friend who joins and verifies gives you 1 free entry. Your friend gets 3 free entries too.</p><div class="meter">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div style="font-weight:700">${n} of 3 friends helped today</div></div>
+ <div class="box" style="margin:12px 0 0"><h4>Your invite link</h4><div class="hash" style="font-size:14px">swerte10.ph/i/MARIA2026</div><div class="two"><button class="btn" data-a="copy">Copy link</button><button class="btn ghost" data-a="friend" ${n>=3?'disabled':''}>Simulate a friend</button></div><p class="demo">Demo control: simulates a friend completing sign-up.</p></div>
+ <div class="box" style="margin:12px 0 0"><h4>Rules</h4><p class="small" style="margin:0">Friends must be 21 or older and verified. Up to 3 free entries per day. Free entries can't be cashed out and make up at most 5% of any round.</p></div></div>`}
+
+function vWallet(){
+ return `<header class="top"><div class="ttl">Wallet</div></header><section class="bal"><div class="small" style="color:#fffc">Balance</div><div class="amt">${peso(S.bal)}</div><div style="margin-top:4px;opacity:.9">${S.free} free entries</div><div class="two"><button class="btn sun" data-a="topup">Top up</button><button class="btn" style="background:rgba(255,255,255,.16)" data-a="withdraw">Withdraw</button></div></section>
+ <div class="pad"><div class="box" style="margin:0 0 8px"><div class="row"><span>Daily spend limit</span><b>${peso(S.limit)}</b></div><div class="row"><span>Spent today</span><b>${peso(S.spent)}</b></div><div class="bar"><i style="width:${Math.min(100,S.spent/S.limit*100)}%"></i></div></div>
+ <h4 style="margin:16px 0 0">History</h4>${[...S.txns].reverse().map(t=>`<div class="tx"><div>${esc(t.t)}<small>${esc(t.d)}</small></div><b class="${t.a>0?'p':''}">${t.a?(t.a>0?'+':'−')+peso(Math.abs(t.a)):'—'}</b></div>`).join('')}</div>`}
+
+function vMe(){
+ const pend=S.wins.filter(w=>w.st==='pending').length;
+ return `<header class="top"><div class="ttl">Me</div></header><div class="pad"><div class="prof"><div class="av">M</div><div><b style="font-size:18px">Maria S.</b><div><span class="badge">Verified · 21+</span></div></div></div>
+ <div class="menu" style="margin-top:12px"><button data-a="wins">My wins<span>${pend?pend+' to claim':'All claimed'}</span></button><button data-a="limits">Spending limit<span>${peso(S.limit)} / day</span></button><button data-a="break">Take a break<span>${S.brk?'On until '+S.brk:'Off'}</span></button><button data-a="excl">Self-exclusion<span>Info</span></button><button data-a="how">How draws work<span>Fairness</span></button><button data-a="reset">Reset demo<span>Start over</span></button></div>
+ <p class="small" style="margin-top:16px">Need help with gambling? Talk to someone at a problem-gambling helpline, 24/7. Swerte10 operates under a PAGCOR license. Sample profile for demo.</p></div>`}
+
+function vWins(){
+ return top('My wins',1)+`<div class="list">${S.wins.map(w=>`<div class="res">${art(w.k)}<div><h4>${esc(w.name)}</h4><div class="small">Code ${w.code}</div><div class="small">${w.st==='pending'?'<b style="color:var(--bad)">Claim within 30 days</b>':esc(w.res)}</div></div>${w.st==='pending'?`<button class="btn" style="width:auto;min-height:40px;padding:0 14px;font-size:14px" data-a="claim" data-id="${w.id}">Claim</button>`:'<span class="badge">Done</span>'}</div>`).join('')}</div>`}
+
+function vClaim(){
+ const w=S.wins.find(x=>x.id===S.wid);const co=Math.round(w.cash*0.8);
+ if(w.st!=='pending')return top('Claim',1)+`<div class="pad" style="text-align:center">${art(w.k,'dart')}<h2 style="margin:16px 0 6px">All done</h2><p class="small">${esc(w.res)}</p><button class="btn" data-a="home">Back to home</button></div>`;
+ return top('Claim your prize',1)+`<div style="height:12px"></div>${art(w.k,'dart')}<div class="dh"><h2>${esc(w.name)}</h2><p class="small">Winning code ${w.code}</p></div><div class="pad">
+ <button class="opt ${S.claimOpt==='cash'?'on':''}" data-a="copt" data-o="cash"><span class="r"></span><div><b>Cash out ${peso(co)}</b><span class="small">80% of prize value, credited to your balance now</span></div></button>
+ <button class="opt ${S.claimOpt==='ship'?'on':''}" data-a="copt" data-o="ship"><span class="r"></span><div><b>Get the prize</b><span class="small">Free delivery in 3–7 days</span></div></button>
+ ${S.claimOpt==='ship'?`<label class="field">Full name<input id="cn" value="Maria Santos" autocomplete="name"></label><label class="field">Delivery address<input id="ca" value="123 Rizal St., Quezon City" autocomplete="street-address"></label><label class="field">Mobile number<input id="cp" value="0917 555 0123" autocomplete="tel"></label><p class="demo" style="margin-top:-4px">Sample details for demo.</p>`:'<p class="small">Tax is withheld where the law requires it. Large cash-outs are reviewed before release.</p>'}
+ <button class="btn" data-a="doClaim" style="margin-top:8px">${S.claimOpt==='cash'?'Cash out '+peso(co):'Confirm delivery'}</button></div>`}
+
+function vWelcome(){
+ return `<div class="welcome"><div class="logo" style="flex:none">Swerte<b>10</b></div><div class="big"><svg viewBox="0 0 240 180" width="100%" style="max-width:300px"><ellipse cx="120" cy="166" rx="90" ry="8" fill="#0003"/><rect x="40" y="40" width="160" height="110" rx="16" fill="#ffcf33"/><rect x="40" y="40" width="160" height="110" rx="16" fill="none" stroke="#e0a800" stroke-width="3"/><circle cx="40" cy="95" r="12" fill="#2340d9"/><circle cx="200" cy="95" r="12" fill="#2340d9"/><path d="M60 95 H180" stroke="#e0a800" stroke-width="3" stroke-dasharray="6 6"/><text x="120" y="80" text-anchor="middle" font-size="30" font-weight="800" fill="#1b1400" font-family="Plus Jakarta Sans,sans-serif">₱10</text><text x="120" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1400" font-family="Plus Jakarta Sans,sans-serif">10000045</text><circle cx="196" cy="34" r="22" fill="#fff"/><path d="M186 34l7 7 13-14" stroke="#12a150" stroke-width="5" fill="none"/></svg></div>
+ <h1>₱10 a try. <b>Real prizes.</b></h1><p>Every round has a fixed number of entries. When it fills, a draw you can verify picks the winner.</p>
+ <button class="btn sun" data-a="consent">Continue with e-wallet</button><small>21+ only · Gambling can be addictive · Play responsibly</small></div>`}
+
+function sheets(){
+ const s=S.sh;if(!s)return'';let h='';
+ if(s==='consent')h=`<h3>Share your details</h3><p class="small">Swerte10 will receive these from your e-wallet's verified profile. No new ID upload needed.</p><div class="checks"><div><i class="ok">✓</i>Name</div><div><i class="ok">✓</i>Date of birth</div><div><i class="ok">✓</i>Verification status</div></div><button class="btn" data-a="allow">Allow and continue</button><button class="btn ghost" style="margin-top:8px" data-a="close">Not now</button><p class="demo">Simulated e-wallet authorization for demo.</p>`;
+ if(s==='checking')h=`<h3>Checking your account</h3><div class="checks">${['Identity verified by e-wallet','Age 21 or older','Not on the restricted persons list','No self-exclusion on file'].map((t,i)=>`<div><i class="${i<S.ck?'ok':''}">${i<S.ck?'✓':''}</i>${t}</div>`).join('')}</div>`;
+ if(s==='join'){const p=per(S.pid);const left=Math.min(p.total-p.sold,cap(p)-mineN(p));const q=Math.min(S.qty,Math.max(left,0));const cost=q*10;const usef=S.pay==='free';
+  const block=S.brk?'You are on a break until '+S.brk+'.':left<=0?'You have reached the max entries for this round.':(!usef&&S.spent+cost>S.limit)?'This would go over your daily spend limit.':'';
+  h=`<h3>Join round ${p.round}</h3><p class="small">${esc(p.name)} · max ${cap(p)} entries per player</p><div class="stepper"><button data-a="q" data-d="-1" aria-label="Fewer">−</button><output>${q}</output><button data-a="q" data-d="1" aria-label="More">+</button></div><div class="picks">${[1,5,10,20].map(v=>`<button class="${S.qty===v?'on':''}" data-a="qs" data-v="${v}">${v}</button>`).join('')}</div>
+  <button class="opt ${!usef?'on':''}" data-a="pay" data-p="bal"><span class="r"></span><div><b>Balance</b><span class="small">${peso(S.bal)} available</span></div></button>
+  <button class="opt ${usef?'on':''}" data-a="pay" data-p="free" ${S.free?'':'disabled'}><span class="r"></span><div><b>Free entries</b><span class="small">${S.free} available</span></div></button>
+  ${block?`<div class="warnbox">${block}</div>`:''}
+  ${!usef&&S.bal<cost&&!block?`<div class="warnbox">Not enough balance. Top up from ₱500.</div><button class="btn sun" data-a="topup">Top up</button>`:`<button class="btn" data-a="buy" ${block||(usef&&S.free<q)||q<1?'disabled':''}>${usef?'Use '+q+' free entries':'Pay '+peso(cost)}</button>`}`}
+ if(s==='topup')h=`<h3>Top up</h3><p class="small">${S.firstDep?'Your first top-up is at least ₱500, as required by PAGCOR.':'Choose an amount.'}</p><div class="picks" style="margin-top:12px">${[500,1000,2000,5000].map(v=>`<button class="${S.topAmt===v?'on':''}" data-a="ta" data-v="${v}">${peso(v)}</button>`).join('')}</div><button class="opt on"><span class="r"></span><div><b>E-wallet</b><span class="small">Pay from your linked e-wallet</span></div></button><button class="btn" data-a="doTop">Top up ${peso(S.topAmt)}</button><p class="demo">Simulated payment for demo. No real money moves.</p>`;
+ if(s==='withdraw')h=`<h3>Withdraw</h3><p class="small">Sent to your linked e-wallet. Large amounts are reviewed first.</p><label class="field" style="margin-top:12px">Amount<input id="wa" type="number" inputmode="numeric" min="100" value="${Math.min(S.bal,500)}"></label><button class="btn" data-a="doWd" ${S.bal<100?'disabled':''}>Withdraw</button>${S.bal<100?'<p class="small">Minimum withdrawal is ₱100.</p>':''}`;
+ if(s==='how')h=`<h3>How the winner is picked</h3><div class="checks"><div><i class="ok">1</i>Before sales start, we lock a secret code and show its fingerprint. It can't be changed later.</div><div><i class="ok">2</i>When all entries are sold, we add the next public random number from drand, a global service nobody controls, not even us.</div><div><i class="ok">3</i>Both are combined into one number. Lucky number = remainder after dividing by total entries, plus 1.</div></div><p class="small">Tap Verify on any result to re-check it on your own phone.</p><button class="btn" data-a="close">Got it</button>`;
+ if(s==='verify'){const v=S.vr||{};const p=per(S.vid);
+  h=`<h3>Verify round ${p.round}</h3><p class="small">${esc(p.name)} · checked on this device</p>
+  <div class="vstep"><i class="${v.a===1?'ok':v.a===0?'no':''}">${v.a===1?'✓':v.a===0?'✕':'1'}</i><div><b>Secret code matches its fingerprint</b><div class="hash">${p.seed}</div></div></div>
+  <div class="vstep"><i class="${v.b===1?'ok':v.b===0?'no':''}">${v.b===1?'✓':v.b===0?'✕':'2'}</i><div><b>Entry list unchanged</b><div class="small">${p.ent.length.toLocaleString()} purchases, ${p.total.toLocaleString()} entries</div><div class="hash">${p.eh}</div></div></div>
+  <div class="vstep"><i class="ok">✓</i><div><b>Public random number</b><div class="small">drand round #${p.drand.toLocaleString()} (simulated in demo)</div><div class="hash">${p.entropy}</div></div></div>
+  <div class="vstep"><i class="${v.c===1?'ok':v.c===0?'no':''}">${v.c===1?'✓':v.c===0?'✕':'3'}</i><div><b>Lucky number recalculated</b><div class="small">${v.n?`HMAC result mod ${p.total} + 1 = ${v.n} → code ${code(v.n)}`:'Tap Run check'}</div></div></div>
+  <button class="btn" data-a="runV" style="margin-top:12px">${v.done?'Run again':'Run check'}</button><button class="btn ghost" style="margin-top:8px" data-a="close">Close</button>`}
+ if(s==='limits')h=`<h3>Daily spend limit</h3><p class="small">Lowering takes effect now. Raising takes effect after 24 hours.</p><div class="picks" style="margin-top:12px">${[500,1000,2000,5000].map(v=>`<button class="${S.limit===v?'on':''}" data-a="lim" data-v="${v}">${peso(v)}</button>`).join('')}</div><button class="btn" data-a="close">Done</button>`;
+ if(s==='break')h=`<h3>Take a break</h3><p class="small">You won't be able to join rounds or top up during the break. Withdrawals stay open.</p><div class="picks" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">${['24 hours','7 days','30 days'].map(v=>`<button data-a="brk" data-v="${v}">${v}</button>`).join('')}</div>${S.brk?'<button class="btn ghost" data-a="brk" data-v="">End break (demo)</button>':''}`;
+ if(s==='excl')h=`<h3>Self-exclusion</h3><p class="small">Self-exclusion blocks your account on Swerte10 and is shared with PAGCOR's restricted persons list. It lasts at least 6 months and can't be undone early.</p><button class="btn ghost" data-a="close">Close</button><p class="demo">Information only in this demo.</p>`;
+ return `<div class="dim" data-a="dimclose"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`}
+
+function render(){
+ const tabs=['home','results','invite','wallet','me'],lbl={home:'Home',results:'Results',invite:'Invite',wallet:'Wallet',me:'Me'};
+ let v='';const sc=S.scr;
+ if(sc==='welcome')v=vWelcome();else if(sc==='detail')v=vDetail();else if(sc==='draw')v=vDraw();else if(sc==='wins')v=vWins();else if(sc==='claim')v=vClaim();
+ else v={home:vHome,results:vResults,invite:vInvite,wallet:vWallet,me:vMe}[S.tab]();
+ $('#scr').innerHTML=v;
+ const showNav=!['welcome','draw'].includes(sc);
+ $('#nav').style.display=showNav?'':'none';
+ $('#nav').innerHTML=tabs.map(t=>`<button class="${sc==='tabs'&&S.tab===t?'on':''}" data-a="tab" data-t="${t}">${IC[t]}${lbl[t]}</button>`).join('');
+ document.querySelectorAll('.dim').forEach(e=>e.remove());
+ if(S.sh)$('#phone').insertAdjacentHTML('beforeend',sheets());
+}
+
+async function runDraw(p){
+ S.dr={stage:0};go('draw');
+ await new Promise(r=>setTimeout(r,1200));p.eh=await sha(listStr(p));S.dr.stage=1;p.drand=5412000+Math.floor(Math.random()*90000);render();
+ await new Promise(r=>setTimeout(r,2000));S.dr.stage=2;render();
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const t=setInterval(()=>{const e=$('#rnum');if(e)e.textContent=code(1+Math.floor(Math.random()*p.total))},70);
+ await draw(p);await new Promise(r=>setTimeout(r,reduce?300:1800));clearInterval(t);
+ p.at='Just now';S.periods=S.periods.filter(x=>x.id!==p.id);S.results.push(p);
+ const tpl=PRIZES.find(x=>x.k===p.k);const np=await newPeriod(tpl,p.round+1,Math.floor(p.total*0.3));S.periods.splice(PRIZES.indexOf(tpl),0,np);
+ if(p.winner==='you')S.wins.push({id:p.id,name:p.name,k:p.k,cash:p.cash,code:code(p.win),st:'pending'});
+ S.dr.stage=3;render();
+}
+
+async function act(a,el,ev){
+ const d=el.dataset;
+ if(a==='tab'){S.tab=d.t;go('tabs')}
+ else if(a==='back'){if(S.scr==='claim'){go('wins')}else go('tabs')}
+ else if(a==='home'){S.tab='home';go('tabs')}
+ else if(a==='cat'){S.cat=d.c;render()}
+ else if(a==='open'){go('detail',{pid:d.id})}
+ else if(a==='consent'){S.sh='consent';render()}
+ else if(a==='allow'){S.sh='checking';S.ck=0;render();for(let i=1;i<=4;i++){await new Promise(r=>setTimeout(r,450));S.ck=i;render()}await new Promise(r=>setTimeout(r,400));S.tab='home';go('tabs');toast('Welcome! 3 free entries added.')}
+ else if(a==='close'){S.sh=null;render()}
+ else if(a==='dimclose'){if(el===ev.target&&S.sh!=='checking'){S.sh=null;render()}}
+ else if(a==='join'){S.sh='join';S.pay=S.bal<10&&S.free?'free':'bal';S.qty=S.pay==='free'?Math.min(S.free,5):5;render()}
+ else if(a==='q'){S.qty=Math.max(1,S.qty+ +d.d);render()}
+ else if(a==='qs'){S.qty=+d.v;render()}
+ else if(a==='pay'){if(d.p==='free'&&!S.free)return;S.pay=d.p;render()}
+ else if(a==='buy'){const p=per(S.pid);const left=Math.min(p.total-p.sold,cap(p)-mineN(p));const q=Math.min(S.qty,left);if(q<1)return;
+  if(S.pay==='free'){S.free-=q;S.txns.push({t:'Joined round '+p.round,d:q+' free entries · '+p.name,a:0})}else{S.bal-=q*10;S.spent+=q*10;S.txns.push({t:'Joined round '+p.round,d:q+' entries · '+p.name,a:-q*10})}
+  const s=p.sold+1;p.ent.push({s,e:p.sold+q,u:'you'});p.sold+=q;S.sh=null;render();toast(`You're in! Codes ${code(s)}${q>1?'–'+code(s+q-1):''}`);
+  if(p.sold>=p.total)runDraw(p)}
+ else if(a==='sim'){const p=per(S.pid);toast('Other players are joining…');fill(p,p.total);render();setTimeout(()=>runDraw(p),700)}
+ else if(a==='topup'){if(S.brk){toast('Top-ups are paused during your break.');return}S.sh='topup';S.topAmt=500;render()}
+ else if(a==='ta'){S.topAmt=+d.v;render()}
+ else if(a==='doTop'){S.bal+=S.topAmt;S.firstDep=false;S.txns.push({t:'Top up',d:'From e-wallet',a:S.topAmt});const back=S.scr==='detail';S.sh=back?'join':null;if(back)S.pay='bal';render();toast(peso(S.topAmt)+' added to your balance')}
+ else if(a==='withdraw'){S.sh='withdraw';render()}
+ else if(a==='doWd'){const v=Math.floor(+$('#wa').value||0);if(v<100||v>S.bal){toast('Enter ₱100 up to your balance.');return}S.bal-=v;S.txns.push({t:'Withdrawal',d:'To e-wallet',a:-v});S.sh=null;render();toast(peso(v)+' sent to your e-wallet')}
+ else if(a==='how'){S.sh='how';render()}
+ else if(a==='verify'){S.vid=d.id;S.vr={};S.sh='verify';render()}
+ else if(a==='runV'){const p=per(S.vid);S.vr={};render();
+  const c1=(await sha(unhex(p.seed)))===p.commit;S.vr.a=c1?1:0;render();await new Promise(r=>setTimeout(r,350));
+  const c2=(await sha(listStr(p)))===p.eh;S.vr.b=c2?1:0;render();await new Promise(r=>setTimeout(r,350));
+  const h=await hmac(p.seed,`${p.id}|${p.eh}|${p.entropy}`);const n=Number(BigInt('0x'+h)%BigInt(p.total))+1;S.vr.n=n;S.vr.c=n===p.win?1:0;S.vr.done=1;render()}
+ else if(a==='copy'){try{await navigator.clipboard.writeText('https://swerte10.ph/i/MARIA2026');toast('Link copied')}catch(e){toast('Copy not available here')}}
+ else if(a==='friend'){if(S.boost<3){S.boost++;S.free++;S.txns.push({t:'Friend helped',d:'+1 free entry',a:0});render();toast('A friend joined! +1 free entry')}}
+ else if(a==='wins'){go('wins')}
+ else if(a==='claim'||a==='claimNow'){const id=a==='claimNow'?S.pid:d.id;S.claimOpt='cash';go('claim',{wid:id})}
+ else if(a==='copt'){S.claimOpt=d.o;render()}
+ else if(a==='doClaim'){const w=S.wins.find(x=>x.id===S.wid);if(S.claimOpt==='cash'){const co=Math.round(w.cash*0.8);S.bal+=co;S.txns.push({t:'Prize cash-out',d:w.name+' · code '+w.code,a:co});w.res='Cashed out '+peso(co)+' to your balance'}else{w.res='Delivery booked, arriving in 3–7 days'}w.st='done';render();toast(w.res)}
+ else if(a==='limits'){S.sh='limits';render()}
+ else if(a==='lim'){if(+d.v>S.limit)toast('Higher limit takes effect in 24 hours (applied now for demo)');S.limit=+d.v;render()}
+ else if(a==='break'){S.sh='break';render()}
+ else if(a==='brk'){S.brk=d.v?(()=>{const t=new Date();t.setDate(t.getDate()+({'24 hours':1,'7 days':7,'30 days':30}[d.v]));return t.toLocaleDateString('en-US',{month:'short',day:'numeric'})})():null;S.sh=null;render();toast(S.brk?'Break started':'Break ended')}
+ else if(a==='excl'){S.sh='excl';render()}
+ else if(a==='reset'){await init();render()}
+ else if(a==='jump'){const f=d.f;
+  if(f==='onboard'){await init();render()}
+  else{if(S.scr==='welcome'){S.scr='tabs'}S.sh=null;
+   if(f==='join'){go('detail',{pid:S.periods.find(p=>p.k==='cash').id})}
+   if(f==='draw'){const p=S.periods.find(p=>p.k==='cash');if(!mineN(p)){const q=Math.min(5,p.total-p.sold);p.ent.push({s:p.sold+1,e:p.sold+q,u:'you'});p.sold+=q}S.pid=p.id;fill(p,p.total);runDraw(p)}
+   if(f==='verify'){S.tab='results';go('tabs');S.vid=S.results[S.results.length-1].id;S.vr={};S.sh='verify';render()}
+   if(f==='claim'){go('wins')}
+   if(f==='invite'){S.tab='invite';go('tabs')}
+   if(f==='wallet'){S.tab='wallet';go('tabs')}
+   if(f==='limits'){S.tab='me';go('tabs');S.sh='limits';render()}}}
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;act(el.dataset.a,el,e)});
+$('#guide').innerHTML=[['onboard','Sign up with e-wallet'],['join','Join a round'],['draw','Watch a live draw'],['verify','Verify a result'],['claim','Claim or cash out a prize'],['invite','Invite friends'],['wallet','Wallet and top-up'],['limits','Spending limits']].map(([f,t])=>`<li><button data-a="jump" data-f="${f}">${t}</button></li>`).join('');
+const snap=()=>{const c=JSON.parse(JSON.stringify(S));c.sh=c.sh==='checking'?null:c.sh;if(c.scr==='draw')c.scr='tabs';return c};
+const start=async d=>{if(d&&d.periods){S=d}else await init();render();window.claude?.hot?.snapshot?.(snap)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
