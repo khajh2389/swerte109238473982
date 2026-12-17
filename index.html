@@ -19,7 +19,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 input{font:inherit;font-size:16px}
@@ -162,15 +162,18 @@ input{font:inherit;font-size:16px}
 .vstep i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;background:var(--muted);font-size:13px}
 .vstep i.ok{background:var(--ok);color:#fff}
 .vstep i.no{background:var(--bad);color:#fff}
+.langb{background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;min-height:36px}
+.guide .langb{margin-bottom:20px}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="guide">
-    <h1>Swerte10 H5 demo</h1>
-    <p>₱10 per entry, real prizes, verifiable draws. Jump to any core flow:</p>
+    <button class="langb" id="glang" data-a="lang"></button>
+    <h1 id="gt"></h1>
+    <p id="gp"></p>
     <ol id="guide"></ol>
-    <small>Demo build for internal review. Sample data, no real money, payments simulated.</small>
+    <small id="gs"></small>
   </aside>
   <div class="phone" id="phone"><div class="scr" id="scr"></div><nav class="nav" id="nav"></nav></div>
 </div>
@@ -190,6 +193,55 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const NAMES=['Ma***a S.','Jo***h D.','Ri***o B.','An***a L.','Ke***n T.','Cr***l P.','Ma***k V.','Je***n G.','Ro***e C.','Da***l M.','Ai***a F.','Ra***l N.','Li***a Q.','Ar***r E.'];
 const BG={ride:'#ffe7a8',phone:'#d9e1ff',rice:'#ffe2cf',cash:'#d6f2df',tv:'#e5dcff',load:'#d3f0f5',buds:'#ffd9e4'};
 
+const ZH={
+'125cc scooter':'125cc 踏板摩托','Flagship smartphone':'旗舰手机','Rice, 25 kg':'大米 25 公斤','55-inch smart TV':'55 英寸智能电视','Wireless earbuds':'无线耳机',
+'All':'全部','Gadgets':'数码','Rides':'出行','Essentials':'生活',
+'Home':'首页','Results':'开奖','Invite':'邀请','Wallet':'钱包','Me':'我的',
+'Big prize':'大奖','or {cash} cash · Round {r}':'或 {cash} 现金 · 第 {r} 期','{p}% filled':'已售 {p}%','₱10 / entry':'₱10 / 码',
+'Latest:':'最新：','You':'你','{w} won {n} · code {c}':'{w} 抽中 {n} · 号码 {c}','No rounds in this category right now.':'该分类暂无期次。',
+'{n} entries left':'剩余 {n} 码','21+ only. Gambling can be addictive. Play responsibly. Sample data for demo.':'仅限 21 岁以上。博彩可能成瘾，请理性参与。演示数据。',
+'Round {r}':'第 {r} 期','Winner chooses the prize or {cash} cash':'中奖者可选实物或 {cash} 现金','entries':'码','{n} left':'剩余 {n}',
+'Secret code locked':'开奖密码已锁定',"Fixed before sales started and can't be changed. It is revealed after the draw so anyone can check the result.":'开售前已固定，无法更改。开奖后公开，任何人都能核对结果。',
+'How the winner is picked':'中奖号码如何产生','Round rules':'本期规则','Price':'单价','₱10 per entry':'每码 ₱10','Total entries':'总码数','Max per player':'每人上限','{n} entries':'{n} 码',
+'Chance per entry':'每码中奖概率','1 in {n}':'{n} 分之 1','If not filled in 72 h':'72 小时未满期','Full refund':'全额退款','My entries':'我的号码','{n} entries · chance {p}%':'{n} 码 · 中奖概率 {p}%',
+'You have no entries in this round yet.':'你还没有参与本期。','Simulate other players to fill the round':'模拟其他玩家买满本期','Demo control: sells the remaining entries so you can watch the draw.':'演示控制：卖出剩余号码，以便观看开奖。',
+'/ entry':'/ 码','{n} free entries available':'可用免费码 {n} 个','Join round':'参与本期',
+'Sold out, entry list frozen':'已满期，参与名单冻结','Waiting for public random number':'等待公共随机数','Calculating lucky number':'计算幸运号码','Result published':'公布结果',
+'Lucky number':'幸运号码','Drawing…':'开奖中…','drand round #{n} arriving…':'drand 第 {n} 轮即将产生…','✓ Verified':'✓ 已验证','You won!':'恭喜中奖！','{n} is yours. Choose the prize or cash.':'{n} 归你了，可选实物或现金。',
+'Claim prize':'领取奖品','Winner':'中奖者','You held {m} of {t} entries. Not this time.':'你持有 {t} 码中的 {m} 码，这次没中。','Verify it yourself':'自己验证','Back to home':'返回首页','Live draw · Round {r}':'开奖直播 · 第 {r} 期','Close':'关闭',
+'Today, 2:14 PM':'今天 14:14','Yesterday, 8:40 PM':'昨天 20:40','Just now':'刚刚','Code':'号码','You won':'你中奖了','Verify':'验证','Every result can be re-checked on your own phone. Sample data for demo.':'每期结果都能在你的手机上复核。演示数据。',
+'Invite friends':'邀请好友','Get free entries':'领免费码','Each friend who joins and verifies gives you 1 free entry. Your friend gets 3 free entries too.':'每邀请一位好友注册并完成认证，你得 1 个免费码，好友也得 3 个。',
+'{n} of 3 friends helped today':'今日已有 {n}/3 位好友助力','Your invite link':'你的邀请链接','Copy link':'复制链接','Simulate a friend':'模拟好友助力','Demo control: simulates a friend completing sign-up.':'演示控制：模拟一位好友完成注册。','Rules':'规则',
+"Friends must be 21 or older and verified. Up to 3 free entries per day. Free entries can't be cashed out and make up at most 5% of any round.":'好友须年满 21 岁并完成认证。每天最多 3 个免费码。免费码不可变现，每期占比不超过 5%。',
+'Balance':'余额','{n} free entries':'免费码 {n} 个','Top up':'充值','Withdraw':'提现','Daily spend limit':'每日消费限额','Spent today':'今日已消费','History':'交易记录',
+'Welcome gift':'新人礼包','3 free entries':'3 个免费码','Joined round {r}':'参与第 {r} 期','{q} entries · {name}':'{q} 码 · {name}','{q} free entries · {name}':'{q} 个免费码 · {name}','From e-wallet':'来自电子钱包','Withdrawal':'提现','To e-wallet':'至电子钱包','Friend helped':'好友助力','+1 free entry':'+1 个免费码','Prize cash-out':'奖品变现','{name} · code {c}':'{name} · 号码 {c}',
+'Verified · 21+':'已认证 · 21+','My wins':'我的中奖','{n} to claim':'{n} 个待领取','All claimed':'已全部领取','Spending limit':'消费限额','{x} / day':'{x} / 天','Take a break':'暂停游戏','On until {d}':'暂停至 {d}','Off':'未开启','Self-exclusion':'自我禁入','Info':'说明','How draws work':'开奖原理','Fairness':'公平性','Reset demo':'重置演示','Start over':'重新开始','Language':'语言',
+'Need help with gambling? Talk to someone at a problem-gambling helpline, 24/7. Swerte10 operates under a PAGCOR license. Sample profile for demo.':'如需博彩问题帮助，可联系 24 小时问题博彩求助热线。Swerte10 在 PAGCOR 牌照下运营。演示资料。',
+'Claim within 30 days':'请在 30 天内领取','Claim':'领取','Done':'完成','Claim your prize':'领取奖品','Winning code {c}':'中奖号码 {c}','Cash out {x}':'变现 {x}','80% of prize value, credited to your balance now':'按奖品价值 80%，立即到账余额','Get the prize':'领取实物','Free delivery in 3–7 days':'免费配送，3–7 天送达',
+'Full name':'姓名','Delivery address':'收货地址','Mobile number':'手机号','Sample details for demo.':'演示用示例信息。','Tax is withheld where the law requires it. Large cash-outs are reviewed before release.':'按法律要求代扣税款。大额变现需审核后发放。','Confirm delivery':'确认配送','All done':'已完成',
+'Cashed out {x} to your balance':'已变现 {x} 至余额','Delivery booked, arriving in 3–7 days':'已安排配送，3–7 天送达',
+'₱10 a try.':'₱10 一次，','Real prizes.':'真实奖品。','Every round has a fixed number of entries. When it fills, a draw you can verify picks the winner.':'每期号码数量固定，卖满后通过可验证的开奖选出中奖者。','Continue with e-wallet':'用电子钱包继续','21+ only · Gambling can be addictive · Play responsibly':'仅限 21 岁以上 · 博彩可能成瘾 · 请理性参与',
+'Share your details':'授权共享资料',"Swerte10 will receive these from your e-wallet's verified profile. No new ID upload needed.":'Swerte10 将从你的电子钱包已认证资料中获取以下信息，无需重新上传证件。','Name':'姓名','Date of birth':'出生日期','Verification status':'认证状态','Allow and continue':'允许并继续','Not now':'暂不','Simulated e-wallet authorization for demo.':'演示用模拟电子钱包授权。',
+'Checking your account':'正在检查账户','Identity verified by e-wallet':'电子钱包已认证身份','Age 21 or older':'年满 21 岁','Not on the restricted persons list':'不在受限人员名单','No self-exclusion on file':'无自我禁入记录',
+'Join round {r}':'参与第 {r} 期','{name} · max {n} entries per player':'{name} · 每人最多 {n} 码','{x} available':'可用 {x}','Free entries':'免费码','{n} available':'可用 {n} 个',
+'You are on a break until {d}.':'你已暂停游戏至 {d}。','You have reached the max entries for this round.':'你已达到本期参与上限。','This would go over your daily spend limit.':'将超过你的每日消费限额。','Not enough balance. Top up from ₱500.':'余额不足，最低充值 ₱500。','Use {q} free entries':'使用 {q} 个免费码','Pay {x}':'支付 {x}',
+'Your first top-up is at least ₱500, as required by PAGCOR.':'按 PAGCOR 要求，首次充值不低于 ₱500。','Choose an amount.':'选择金额。','E-wallet':'电子钱包','Pay from your linked e-wallet':'从已绑定的电子钱包支付','Top up {x}':'充值 {x}','Simulated payment for demo. No real money moves.':'演示用模拟支付，不涉及真实资金。',
+'Sent to your linked e-wallet. Large amounts are reviewed first.':'提现至已绑定的电子钱包，大额需先审核。','Amount':'金额','Minimum withdrawal is ₱100.':'最低提现 ₱100。',
+"Before sales start, we lock a secret code and show its fingerprint. It can't be changed later.":'开售前，我们先锁定开奖密码并公布其指纹，之后无法更改。',
+'When all entries are sold, we add the next public random number from drand, a global service nobody controls, not even us.':'卖满后，加入 drand 产生的下一个公共随机数。这是全球公开的随机数服务，任何人都无法控制，包括我们。',
+'Both are combined into one number. Lucky number = remainder after dividing by total entries, plus 1.':'两者合并成一个数字：幸运号码 = 该数除以总码数的余数 + 1。',
+'Tap Verify on any result to re-check it on your own phone.':'在任意结果上点“验证”，即可在你的手机上复核。','Got it':'知道了',
+'Verify round {r}':'验证第 {r} 期','{name} · checked on this device':'{name} · 在本机核对','Secret code matches its fingerprint':'开奖密码与指纹一致','Entry list unchanged':'参与名单未被修改','{a} purchases, {b} entries':'{a} 笔购买，共 {b} 码','Public random number':'公共随机数','drand round #{n} (simulated in demo)':'drand 第 {n} 轮（演示中为模拟）',
+'Lucky number recalculated':'幸运号码重算一致','HMAC result mod {t} + 1 = {n} → code {c}':'HMAC 结果 mod {t} + 1 = {n} → 号码 {c}','Tap Run check':'点击“开始核对”','Run check':'开始核对','Run again':'再次核对',
+'Lowering takes effect now. Raising takes effect after 24 hours.':'调低立即生效，调高 24 小时后生效。',"You won't be able to join rounds or top up during the break. Withdrawals stay open.":'暂停期间无法参与期次或充值，提现不受影响。','24 hours':'24 小时','7 days':'7 天','30 days':'30 天','End break (demo)':'结束暂停（演示）',
+"Self-exclusion blocks your account on Swerte10 and is shared with PAGCOR's restricted persons list. It lasts at least 6 months and can't be undone early.":'自我禁入会冻结你在 Swerte10 的账户，并同步至 PAGCOR 受限人员名单。期限至少 6 个月，不能提前解除。','Information only in this demo.':'本演示仅作说明。',
+'Welcome! 3 free entries added.':'欢迎！已赠送 3 个免费码。',"You're in! Codes {c}":'参与成功！号码 {c}','Other players are joining…':'其他玩家正在参与…','Top-ups are paused during your break.':'暂停期间无法充值。','{x} added to your balance':'{x} 已存入余额','Enter ₱100 up to your balance.':'请输入 ₱100 至余额之间的金额。','{x} sent to your e-wallet':'{x} 已转至电子钱包',
+'Link copied':'链接已复制','Copy not available here':'此处无法复制','A friend joined! +1 free entry':'好友已助力！+1 个免费码','Higher limit takes effect in 24 hours (applied now for demo)':'调高的限额 24 小时后生效（演示中立即生效）','Break started':'已开始暂停','Break ended':'已结束暂停',
+'Swerte10 H5 demo':'Swerte10 H5 演示','₱10 per entry, real prizes, verifiable draws. Jump to any core flow:':'每码 ₱10，真实奖品，开奖可验证。可直接跳到任一核心流程：',
+'Sign up with e-wallet':'用电子钱包注册','Join a round':'参与一期','Watch a live draw':'观看开奖','Verify a result':'验证结果','Claim or cash out a prize':'领奖或变现','Wallet and top-up':'钱包与充值','Spending limits':'消费限额',
+'Demo build for internal review. Sample data, no real money, payments simulated.':'内部评审用演示版。示例数据，无真实资金，支付为模拟。','Back':'返回','Fewer':'减少','More':'增加'};
+const T=(s,o={})=>((S&&S.lang==='zh'&&ZH[s])||s).replace(/\{(\w+)\}/g,(m,k)=>o[k]??m);
+
 const ART={
 ride:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="48" ry="5" fill="#0002"/><circle cx="28" cy="72" r="14" fill="#1d2140"/><circle cx="28" cy="72" r="6" fill="#c9cede"/><circle cx="92" cy="72" r="14" fill="#1d2140"/><circle cx="92" cy="72" r="6" fill="#c9cede"/><path d="M22 66 Q30 44 52 46 L76 46 Q86 40 90 30 L98 30 L94 50 Q100 60 92 66 Z" fill="#d93a2b"/><path d="M52 46 L76 46 Q78 56 70 62 L40 62 Q38 52 52 46Z" fill="#b22b1f"/><rect x="40" y="38" width="28" height="8" rx="4" fill="#1d2140"/><path d="M90 30 L84 14 L90 12 L98 28Z" fill="#1d2140"/><rect x="80" y="10" width="16" height="5" rx="2" fill="#1d2140"/><circle cx="99" cy="44" r="4" fill="#ffcf33"/></svg>`,
 phone:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="30" ry="4" fill="#0002"/><rect x="36" y="6" width="48" height="84" rx="9" fill="#1d2140"/><rect x="40" y="12" width="40" height="72" rx="5" fill="url(#g1)"/><circle cx="60" cy="15" r="1.8" fill="#000"/><circle cx="52" cy="40" r="9" fill="#ffcf3399"/><rect x="46" y="62" width="28" height="4" rx="2" fill="#fff9"/><rect x="50" y="70" width="20" height="3" rx="1.5" fill="#fff6"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6bff"/><stop offset="1" stop-color="#9a5bff"/></linearGradient></defs></svg>`,
@@ -198,7 +250,6 @@ cash:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="44" ry="5" fill="#
 tv:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="34" ry="4" fill="#0002"/><rect x="10" y="14" width="100" height="62" rx="6" fill="#1d2140"/><rect x="15" y="19" width="90" height="52" rx="3" fill="url(#g2)"/><path d="M15 60 L45 40 L62 54 L80 36 L105 58 L105 71 L15 71Z" fill="#ffffff44"/><circle cx="88" cy="32" r="6" fill="#ffcf33"/><rect x="44" y="78" width="32" height="5" rx="2" fill="#1d2140"/><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36c2e8"/><stop offset="1" stop-color="#2340d9"/></linearGradient></defs></svg>`,
 load:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="28" ry="4" fill="#0002"/><path d="M38 10 L74 10 L86 22 L86 84 Q86 88 82 88 L38 88 Q34 88 34 84 L34 14 Q34 10 38 10Z" fill="#2340d9"/><rect x="44" y="38" width="32" height="28" rx="4" fill="#ffcf33"/><path d="M52 38 V66 M60 38 V66 M68 38 V66 M44 52 H76" stroke="#c99a00" stroke-width="2"/><path d="M48 24 q12 -8 24 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M53 29 q7 -4 14 0" stroke="#fff" stroke-width="3" fill="none"/></svg>`,
 buds:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="34" ry="5" fill="#0002"/><rect x="26" y="44" width="68" height="40" rx="18" fill="#fff"/><rect x="26" y="44" width="68" height="40" rx="18" fill="none" stroke="#0002"/><path d="M42 20 q12 0 12 14 v16 h-8 v-12 q-10 0 -10 -9 q0 -9 6 -9z" fill="#f1f2f8"/><path d="M78 20 q-12 0 -12 14 v16 h8 v-12 q10 0 10 -9 q0 -9 -6 -9z" fill="#f1f2f8"/><circle cx="60" cy="64" r="3" fill="#12a150"/></svg>`};
-const art=(k,cls='art')=>`<div class="${cls}" style="background:${BG[k]}">${ART[k]}</div>`;
 const IC={
 home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
 results:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>',
@@ -208,25 +259,26 @@ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg>',
 lock:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
 
+
+const art=(k,cls='art')=>`<div class="${cls}" style="background:${BG[k]}">${ART[k]}</div>`;
+
 const PRIZES=[
  {k:'ride',name:'125cc scooter',cash:95000,cat:'Rides',total:11875,sold:9120,round:7},
  {k:'phone',name:'Flagship smartphone',cash:64000,cat:'Gadgets',total:8000,sold:6410,round:12},
- {k:'cash',name:'₱500 cash',cash:500,cat:'Cash',total:63,sold:52,round:241,cashOnly:1},
  {k:'rice',name:'Rice, 25 kg',cash:1600,cat:'Essentials',total:200,sold:168,round:413},
- {k:'tv',name:'55-inch smart TV',cash:28000,cat:'Gadgets',total:3500,sold:1240,round:21},
- {k:'load',name:'₱300 load and data',cash:300,cat:'Essentials',total:38,sold:20,round:388,cashOnly:1}];
+ {k:'buds',name:'Wireless earbuds',cash:3200,cat:'Gadgets',total:400,sold:262,round:99},
+ {k:'tv',name:'55-inch smart TV',cash:28000,cat:'Gadgets',total:3500,sold:1240,round:21}];
 
-let S=null;const D={};
+let S=null;
 const fill=(p,target)=>{while(p.sold<target){const q=Math.min(1+Math.floor(Math.random()*8),target-p.sold);p.ent.push({s:p.sold+1,e:p.sold+q,u:pick(NAMES)});p.sold+=q}};
 const listStr=p=>p.ent.map(r=>`${r.s}-${r.e}:${r.u}`).join('\n');
-async function newPeriod(t,round,sold){const seed=rnd(32);const p={id:t.k+'-'+round,k:t.k,name:t.name,cash:t.cash,cat:t.cat,total:t.total,round,cashOnly:!!t.cashOnly,sold:0,ent:[],seed,commit:await sha(unhex(seed)),st:'open'};fill(p,sold);return p}
+async function newPeriod(t,round,sold){const seed=rnd(32);const p={id:t.k+'-'+round,k:t.k,name:t.name,cash:t.cash,cat:t.cat,total:t.total,round,sold:0,ent:[],seed,commit:await sha(unhex(seed)),st:'open'};fill(p,sold);return p}
 async function draw(p,entropy){p.eh=await sha(listStr(p));p.entropy=entropy||rnd(32);p.drand=p.drand||5412000+Math.floor(Math.random()*90000);p.h=await hmac(p.seed,`${p.id}|${p.eh}|${p.entropy}`);p.win=Number(BigInt('0x'+p.h)%BigInt(p.total))+1;const r=p.ent.find(x=>p.win>=x.s&&p.win<=x.e);p.winner=r?r.u:'?';p.st='drawn';return p}
-async function init(){
- S={scr:'welcome',tab:'home',cat:'All',bal:0,free:3,firstDep:true,txns:[{t:'Welcome gift',d:'3 free entries',a:0}],periods:[],results:[],wins:[],boost:1,limit:5000,spent:0,brk:null,ov:null,sh:null,qty:5,pay:'bal',topAmt:500,claimOpt:'cash'};
+async function init(lang){
+ S={v:2,lang:lang||(S&&S.lang)||'en',scr:'welcome',tab:'home',cat:'All',bal:0,free:3,firstDep:true,txns:[{k:'gift',a:0}],periods:[],results:[],wins:[],boost:1,limit:5000,spent:0,brk:null,sh:null,qty:5,pay:'bal',topAmt:500,claimOpt:'cash'};
  for(const t of PRIZES)S.periods.push(await newPeriod(t,t.round,t.sold));
- const old=[{k:'cash',name:'₱1,000 cash',cash:1000,total:125,round:1187,cashOnly:1},{k:'buds',name:'Wireless earbuds',cash:3200,total:400,round:98}];
+ const old=[{k:'tv',name:'55-inch smart TV',cash:28000,total:3500,round:20},{k:'buds',name:'Wireless earbuds',cash:3200,total:400,round:98}];
  for(const t of old){const p=await newPeriod(t,t.round,t.total);await draw(p);p.at='Today, 2:14 PM';S.results.push(p)}
- // a past round the demo user won, for the claim flow
  const rt={k:'rice',name:'Rice, 25 kg',cash:1600,total:200,round:411};
  let p;for(let i=0;i<400;i++){p=await newPeriod(rt,rt.round,0);fill(p,80);p.ent.push({s:81,e:100,u:'you'});p.sold=100;fill(p,200);await draw(p);if(p.winner==='you')break}
  p.at='Yesterday, 8:40 PM';S.results.push(p);S.wins.push({id:p.id,name:p.name,k:p.k,cash:p.cash,code:code(p.win),st:'pending'});
@@ -238,141 +290,154 @@ const mineN=p=>mine(p).reduce((a,r)=>a+r.e-r.s+1,0);
 const cap=p=>Math.max(1,Math.floor(p.total*0.2));
 const pct=p=>Math.min(100,Math.round(p.sold/p.total*100));
 const shortH=h=>h.slice(0,8)+'…'+h.slice(-6);
+const who=u=>u==='you'?T('You'):u;
+const nm=p=>esc(T(p.name));
 
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#phone').appendChild(t);setTimeout(()=>t.remove(),2200)}
 function go(scr,extra){Object.assign(S,{scr,sh:null},extra||{});render();$('#scr').scrollTop=0}
+const langBtn=()=>`<button class="langb" data-a="lang">${S.lang==='zh'?'EN':'中文'}</button>`;
 
-function top(title,back){return `<header class="top">${back?`<button class="back" data-a="back" aria-label="Back">${IC.back}</button>`:''}${title?`<div class="ttl">${title}</div>`:`<div class="logo">Swerte<b>10</b></div>`}<span class="chip">${peso(S.bal)}</span></header>`}
-function card(p){return `<button class="card" data-a="open" data-id="${p.id}">${art(p.k)}<div><h3>${esc(p.name)}</h3><div class="alt">${p.cashOnly?'Cash prize':'or '+peso(p.cash)+' cash'} · Round ${p.round}</div><div class="bar"><i style="width:${pct(p)}%"></i></div><div class="meta"><span><b>${(p.total-p.sold).toLocaleString()}</b> entries left</span><span>₱10 / entry</span></div></div></button>`}
+function top(title,back){return `<header class="top">${back?`<button class="back" data-a="back" aria-label="${T('Back')}">${IC.back}</button>`:''}${title?`<div class="ttl">${title}</div>`:`<div class="logo">Swerte<b>10</b></div>`}${langBtn()}<span class="chip">${peso(S.bal)}</span></header>`}
+function card(p){return `<button class="card" data-a="open" data-id="${p.id}">${art(p.k)}<div><h3>${nm(p)}</h3><div class="alt">${T('or {cash} cash · Round {r}',{cash:peso(p.cash),r:p.round})}</div><div class="bar"><i style="width:${pct(p)}%"></i></div><div class="meta"><span>${T('{n} entries left',{n:`<b>${(p.total-p.sold).toLocaleString()}</b>`})}</span><span>${T('₱10 / entry')}</span></div></div></button>`}
+const txText=t=>{const m={gift:['Welcome gift','3 free entries'],join:['Joined round {r}',t.free?'{q} free entries · {name}':'{q} entries · {name}'],top:['Top up','From e-wallet'],wd:['Withdrawal','To e-wallet'],friend:['Friend helped','+1 free entry'],cash:['Prize cash-out','{name} · code {c}']}[t.k];const o={...t,name:t.name?T(t.name):''};return [T(m[0],o),T(m[1],o)]};
+const resText=w=>w.res.k==='cash'?T('Cashed out {x} to your balance',{x:peso(w.res.x)}):T('Delivery booked, arriving in 3–7 days');
 
 function vHome(){
- const h=S.periods[0];const cats=['All','Cash','Gadgets','Rides','Essentials'];
+ const h=S.periods[0];const cats=['All','Gadgets','Rides','Essentials'];
  const list=S.periods.slice(1).filter(p=>S.cat==='All'||p.cat===S.cat);
  const last=S.results[S.results.length-1];
- return top()+`<section class="hero"><button class="herocard" data-a="open" data-id="${h.id}" style="width:100%;text-align:left;color:#fff"><div><span class="tag">Big prize</span><h2>${esc(h.name)}</h2><p>or ${peso(h.cash)} cash · Round ${h.round}</p><div class="bar"><i style="width:${pct(h)}%"></i></div><div class="meta"><span><b>${pct(h)}%</b> filled</span><span>₱10 / entry</span></div></div>${art(h.k)}</button></section>
- <div class="cats">${cats.map(c=>`<button class="${S.cat===c?'on':''}" data-a="cat" data-c="${c}">${c}</button>`).join('')}</div>
- <div class="ticker">Latest: <b>${esc(last.winner==='you'?'You':last.winner)}</b> won ${esc(last.name)} · code ${code(last.win)}</div>
- <div class="list">${list.map(card).join('')||'<p class="small">No rounds in this category right now.</p>'}</div>
- <p class="rg">21+ only. Gambling can be addictive. Play responsibly. Sample data for demo.</p>`}
+ return top()+`<section class="hero"><button class="herocard" data-a="open" data-id="${h.id}" style="width:100%;text-align:left;color:#fff"><div><span class="tag">${T('Big prize')}</span><h2>${nm(h)}</h2><p>${T('or {cash} cash · Round {r}',{cash:peso(h.cash),r:h.round})}</p><div class="bar"><i style="width:${pct(h)}%"></i></div><div class="meta"><span>${T('{p}% filled',{p:`<b>${pct(h)}</b>`})}</span><span>${T('₱10 / entry')}</span></div></div>${art(h.k)}</button></section>
+ <div class="cats">${cats.map(c=>`<button class="${S.cat===c?'on':''}" data-a="cat" data-c="${c}">${T(c)}</button>`).join('')}</div>
+ <div class="ticker">${T('Latest:')} <span>${T('{w} won {n} · code {c}',{w:`<b>${esc(who(last.winner))}</b>`,n:nm(last),c:code(last.win)})}</span></div>
+ <div class="list">${list.map(card).join('')||`<p class="small">${T('No rounds in this category right now.')}</p>`}</div>
+ <p class="rg">${T('21+ only. Gambling can be addictive. Play responsibly. Sample data for demo.')}</p>`}
 
 function vDetail(){
  const p=per(S.pid);const my=mine(p);const n=mineN(p);
- return top('Round '+p.round,1)+`<div style="height:12px"></div>${art(p.k,'dart')}
- <div class="dh"><h2>${esc(p.name)}</h2><div class="alt" style="font-size:15px">${p.cashOnly?'Cash prize, paid to your balance':'Winner chooses the prize or '+peso(p.cash)+' cash'}</div>
- <div class="bar" style="height:10px"><i style="width:${pct(p)}%"></i></div><div class="meta"><span><b>${p.sold.toLocaleString()}</b> / ${p.total.toLocaleString()} entries</span><span><b>${(p.total-p.sold).toLocaleString()}</b> left</span></div></div>
- <div class="box"><div class="lock"><span class="ico">${IC.lock}</span><div><b>Secret code locked</b><div class="hash">${shortH(p.commit)}</div></div></div><p class="small" style="margin:8px 0 0">Fixed before sales started and can't be changed. It is revealed after the draw so anyone can check the result.</p><button class="link" data-a="how">How the winner is picked</button></div>
- <div class="box"><h4>Round rules</h4><div class="row"><span>Price</span><b>₱10 per entry</b></div><div class="row"><span>Total entries</span><b>${p.total.toLocaleString()}</b></div><div class="row"><span>Max per player</span><b>${cap(p).toLocaleString()} entries</b></div><div class="row"><span>Chance per entry</span><b>1 in ${p.total.toLocaleString()}</b></div><div class="row"><span>If not filled in 72 h</span><b>Full refund</b></div></div>
- <div class="box"><h4>My entries</h4>${n?`<p class="small" style="margin:0">${n} entries · chance ${(n/p.total*100).toFixed(2)}%</p><div class="codes">${my.slice(-6).map(r=>`<span>${code(r.s)}${r.e>r.s?'–'+code(r.e):''}</span>`).join('')}</div>`:'<p class="small" style="margin:0">You have no entries in this round yet.</p>'}</div>
- ${n?`<div class="pad"><button class="btn ghost" data-a="sim">Simulate other players to fill the round</button><p class="demo">Demo control: sells the remaining entries so you can watch the draw.</p></div>`:'<div style="height:16px"></div>'}
- <div class="sticky"><div style="flex:1"><b>₱10</b> <span class="small">/ entry</span><div class="small">${S.free} free entries available</div></div><button class="btn" style="width:auto;padding:0 28px" data-a="join">Join round</button></div>`}
+ return top(T('Round {r}',{r:p.round}),1)+`<div style="height:12px"></div>${art(p.k,'dart')}
+ <div class="dh"><h2>${nm(p)}</h2><div class="alt" style="font-size:15px">${T('Winner chooses the prize or {cash} cash',{cash:peso(p.cash)})}</div>
+ <div class="bar" style="height:10px"><i style="width:${pct(p)}%"></i></div><div class="meta"><span><b>${p.sold.toLocaleString()}</b> / ${p.total.toLocaleString()} ${T('entries')}</span><span>${T('{n} left',{n:`<b>${(p.total-p.sold).toLocaleString()}</b>`})}</span></div></div>
+ <div class="box"><div class="lock"><span class="ico">${IC.lock}</span><div><b>${T('Secret code locked')}</b><div class="hash">${shortH(p.commit)}</div></div></div><p class="small" style="margin:8px 0 0">${T("Fixed before sales started and can't be changed. It is revealed after the draw so anyone can check the result.")}</p><button class="link" data-a="how">${T('How the winner is picked')}</button></div>
+ <div class="box"><h4>${T('Round rules')}</h4><div class="row"><span>${T('Price')}</span><b>${T('₱10 per entry')}</b></div><div class="row"><span>${T('Total entries')}</span><b>${p.total.toLocaleString()}</b></div><div class="row"><span>${T('Max per player')}</span><b>${T('{n} entries',{n:cap(p).toLocaleString()})}</b></div><div class="row"><span>${T('Chance per entry')}</span><b>${T('1 in {n}',{n:p.total.toLocaleString()})}</b></div><div class="row"><span>${T('If not filled in 72 h')}</span><b>${T('Full refund')}</b></div></div>
+ <div class="box"><h4>${T('My entries')}</h4>${n?`<p class="small" style="margin:0">${T('{n} entries · chance {p}%',{n,p:(n/p.total*100).toFixed(2)})}</p><div class="codes">${my.slice(-6).map(r=>`<span>${code(r.s)}${r.e>r.s?'–'+code(r.e):''}</span>`).join('')}</div>`:`<p class="small" style="margin:0">${T('You have no entries in this round yet.')}</p>`}</div>
+ ${n&&p.st==='open'?`<div class="pad"><button class="btn ghost" data-a="sim">${T('Simulate other players to fill the round')}</button><p class="demo">${T('Demo control: sells the remaining entries so you can watch the draw.')}</p></div>`:'<div style="height:16px"></div>'}
+ <div class="sticky"><div style="flex:1"><b>₱10</b> <span class="small">${T('/ entry')}</span><div class="small">${T('{n} free entries available',{n:S.free})}</div></div><button class="btn" style="width:auto;padding:0 28px" data-a="join" ${p.st!=='open'?'disabled':''}>${T('Join round')}</button></div>`}
 
 function vDraw(){
  const p=per(S.pid);const d=S.dr||{};const st=d.stage||0;
  const stages=['Sold out, entry list frozen','Waiting for public random number','Calculating lucky number','Result published'];
  let body='';
- if(st<3)body=`<div class="roller"><div class="lbl">${st<2?'Lucky number':'Drawing…'}</div><div class="num" id="rnum">${st<2?'— — — —':code(1+Math.floor(Math.random()*p.total))}</div><div class="lbl" style="margin-top:6px">${st===1?'drand round #'+(p.drand||'5,4xx,xxx')+' arriving…':'&nbsp;'}</div></div>`;
- else{const won=p.winner==='you';body=`<div class="roller"><div class="lbl">Lucky number</div><div class="num">${code(p.win)}</div><span class="verified">✓ Verified</span></div>${won?`<div class="youwon"><h3>You won!</h3><p style="margin:6px 0 12px">${esc(p.name)} is yours. Choose the prize or cash.</p><button class="btn" data-a="claimNow">Claim prize</button></div>`:`<div class="roller" style="padding:16px"><div class="lbl">Winner</div><div style="font-size:22px;font-weight:800">${esc(p.winner)}</div><div class="lbl">You held ${mineN(p)} of ${p.total} entries. Not this time.</div></div>`}<button class="btn sun" data-a="verify" data-id="${p.id}">Verify it yourself</button><button class="btn" style="background:rgba(255,255,255,.16)" data-a="home">Back to home</button>`}
- return `<div class="drawwrap"><div style="display:flex;gap:10px;align-items:center"><button class="back" data-a="home" aria-label="Close">${IC.back}</button><span style="font-weight:700">Live draw · Round ${p.round}</span></div><h2>${esc(p.name)}</h2>
- <div class="stages">${stages.map((s,i)=>`<div class="${i<st||st===3?'done on':i===st?'on':''}"><i>${i<st||st===3?'✓':st===i?'<span class="spin" style="width:16px;height:16px;border-width:2px"></span>':i+1}</i>${s}</div>`).join('')}</div>${body}</div>`}
+ if(st<3)body=`<div class="roller"><div class="lbl">${T(st<2?'Lucky number':'Drawing…')}</div><div class="num" id="rnum">${st<2?'— — — —':code(1+Math.floor(Math.random()*p.total))}</div><div class="lbl" style="margin-top:6px">${st===1?T('drand round #{n} arriving…',{n:(p.drand||0).toLocaleString()}):'&nbsp;'}</div></div>`;
+ else{const won=p.winner==='you';body=`<div class="roller"><div class="lbl">${T('Lucky number')}</div><div class="num">${code(p.win)}</div><span class="verified">${T('✓ Verified')}</span></div>${won?`<div class="youwon"><h3>${T('You won!')}</h3><p style="margin:6px 0 12px">${T('{n} is yours. Choose the prize or cash.',{n:nm(p)})}</p><button class="btn" data-a="claimNow">${T('Claim prize')}</button></div>`:`<div class="roller" style="padding:16px"><div class="lbl">${T('Winner')}</div><div style="font-size:22px;font-weight:800">${esc(p.winner)}</div><div class="lbl">${T('You held {m} of {t} entries. Not this time.',{m:mineN(p),t:p.total})}</div></div>`}<button class="btn sun" data-a="verify" data-id="${p.id}">${T('Verify it yourself')}</button><button class="btn" style="background:rgba(255,255,255,.16)" data-a="home">${T('Back to home')}</button>`}
+ return `<div class="drawwrap"><div style="display:flex;gap:10px;align-items:center"><button class="back" data-a="home" aria-label="${T('Close')}">${IC.back}</button><span style="font-weight:700;flex:1">${T('Live draw · Round {r}',{r:p.round})}</span>${langBtn()}</div><h2>${nm(p)}</h2>
+ <div class="stages">${stages.map((s,i)=>`<div class="${i<st||st===3?'done on':i===st?'on':''}"><i>${i<st||st===3?'✓':st===i?'<span class="spin" style="width:16px;height:16px;border-width:2px"></span>':i+1}</i>${T(s)}</div>`).join('')}</div>${body}</div>`}
 
 function vResults(){
- return top('Results')+`<div class="list">${[...S.results].reverse().map(p=>`<div class="res">${art(p.k)}<div><h4>${esc(p.name)}</h4><div class="small">Round ${p.round} · ${p.at||'Just now'}</div><div class="small">Code <b style="color:var(--ink)">${code(p.win)}</b> · ${p.winner==='you'?'<b style="color:var(--ok)">You won</b>':esc(p.winner)}</div></div><button class="link" data-a="verify" data-id="${p.id}">Verify</button></div>`).join('')}</div><p class="rg">Every result can be re-checked on your own phone. Sample data for demo.</p>`}
+ return top(T('Results'))+`<div class="list">${[...S.results].reverse().map(p=>`<div class="res">${art(p.k)}<div><h4>${nm(p)}</h4><div class="small">${T('Round {r}',{r:p.round})} · ${T(p.at||'Just now')}</div><div class="small">${T('Code')} <b style="color:var(--ink)">${code(p.win)}</b> · ${p.winner==='you'?`<b style="color:var(--ok)">${T('You won')}</b>`:esc(p.winner)}</div></div><button class="link" data-a="verify" data-id="${p.id}">${T('Verify')}</button></div>`).join('')}</div><p class="rg">${T('Every result can be re-checked on your own phone. Sample data for demo.')}</p>`}
 
 function vInvite(){
  const n=S.boost;
- return top('Invite friends')+`<div class="pad"><div class="box" style="margin:0;background:var(--brand);color:#fff"><h4 style="font-size:20px">Get free entries</h4><p style="margin:0 0 6px;opacity:.9">Each friend who joins and verifies gives you 1 free entry. Your friend gets 3 free entries too.</p><div class="meter">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div style="font-weight:700">${n} of 3 friends helped today</div></div>
- <div class="box" style="margin:12px 0 0"><h4>Your invite link</h4><div class="hash" style="font-size:14px">swerte10.ph/i/MARIA2026</div><div class="two"><button class="btn" data-a="copy">Copy link</button><button class="btn ghost" data-a="friend" ${n>=3?'disabled':''}>Simulate a friend</button></div><p class="demo">Demo control: simulates a friend completing sign-up.</p></div>
- <div class="box" style="margin:12px 0 0"><h4>Rules</h4><p class="small" style="margin:0">Friends must be 21 or older and verified. Up to 3 free entries per day. Free entries can't be cashed out and make up at most 5% of any round.</p></div></div>`}
+ return top(T('Invite friends'))+`<div class="pad"><div class="box" style="margin:0;background:var(--brand);color:#fff"><h4 style="font-size:20px">${T('Get free entries')}</h4><p style="margin:0 0 6px;opacity:.9">${T('Each friend who joins and verifies gives you 1 free entry. Your friend gets 3 free entries too.')}</p><div class="meter">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div style="font-weight:700">${T('{n} of 3 friends helped today',{n})}</div></div>
+ <div class="box" style="margin:12px 0 0"><h4>${T('Your invite link')}</h4><div class="hash" style="font-size:14px">swerte10.ph/i/MARIA2026</div><div class="two"><button class="btn" data-a="copy">${T('Copy link')}</button><button class="btn ghost" data-a="friend" ${n>=3?'disabled':''}>${T('Simulate a friend')}</button></div><p class="demo">${T('Demo control: simulates a friend completing sign-up.')}</p></div>
+ <div class="box" style="margin:12px 0 0"><h4>${T('Rules')}</h4><p class="small" style="margin:0">${T("Friends must be 21 or older and verified. Up to 3 free entries per day. Free entries can't be cashed out and make up at most 5% of any round.")}</p></div></div>`}
 
 function vWallet(){
- return `<header class="top"><div class="ttl">Wallet</div></header><section class="bal"><div class="small" style="color:#fffc">Balance</div><div class="amt">${peso(S.bal)}</div><div style="margin-top:4px;opacity:.9">${S.free} free entries</div><div class="two"><button class="btn sun" data-a="topup">Top up</button><button class="btn" style="background:rgba(255,255,255,.16)" data-a="withdraw">Withdraw</button></div></section>
- <div class="pad"><div class="box" style="margin:0 0 8px"><div class="row"><span>Daily spend limit</span><b>${peso(S.limit)}</b></div><div class="row"><span>Spent today</span><b>${peso(S.spent)}</b></div><div class="bar"><i style="width:${Math.min(100,S.spent/S.limit*100)}%"></i></div></div>
- <h4 style="margin:16px 0 0">History</h4>${[...S.txns].reverse().map(t=>`<div class="tx"><div>${esc(t.t)}<small>${esc(t.d)}</small></div><b class="${t.a>0?'p':''}">${t.a?(t.a>0?'+':'−')+peso(Math.abs(t.a)):'—'}</b></div>`).join('')}</div>`}
+ return `<header class="top"><div class="ttl">${T('Wallet')}</div>${langBtn()}</header><section class="bal"><div class="small" style="color:#fffc">${T('Balance')}</div><div class="amt">${peso(S.bal)}</div><div style="margin-top:4px;opacity:.9">${T('{n} free entries',{n:S.free})}</div><div class="two"><button class="btn sun" data-a="topup">${T('Top up')}</button><button class="btn" style="background:rgba(255,255,255,.16)" data-a="withdraw">${T('Withdraw')}</button></div></section>
+ <div class="pad"><div class="box" style="margin:0 0 8px"><div class="row"><span>${T('Daily spend limit')}</span><b>${peso(S.limit)}</b></div><div class="row"><span>${T('Spent today')}</span><b>${peso(S.spent)}</b></div><div class="bar"><i style="width:${Math.min(100,S.spent/S.limit*100)}%"></i></div></div>
+ <h4 style="margin:16px 0 0">${T('History')}</h4>${[...S.txns].reverse().map(t=>{const[a,b]=txText(t);return `<div class="tx"><div>${esc(a)}<small>${esc(b)}</small></div><b class="${t.a>0?'p':''}">${t.a?(t.a>0?'+':'−')+peso(Math.abs(t.a)):'—'}</b></div>`}).join('')}</div>`}
 
 function vMe(){
  const pend=S.wins.filter(w=>w.st==='pending').length;
- return `<header class="top"><div class="ttl">Me</div></header><div class="pad"><div class="prof"><div class="av">M</div><div><b style="font-size:18px">Maria S.</b><div><span class="badge">Verified · 21+</span></div></div></div>
- <div class="menu" style="margin-top:12px"><button data-a="wins">My wins<span>${pend?pend+' to claim':'All claimed'}</span></button><button data-a="limits">Spending limit<span>${peso(S.limit)} / day</span></button><button data-a="break">Take a break<span>${S.brk?'On until '+S.brk:'Off'}</span></button><button data-a="excl">Self-exclusion<span>Info</span></button><button data-a="how">How draws work<span>Fairness</span></button><button data-a="reset">Reset demo<span>Start over</span></button></div>
- <p class="small" style="margin-top:16px">Need help with gambling? Talk to someone at a problem-gambling helpline, 24/7. Swerte10 operates under a PAGCOR license. Sample profile for demo.</p></div>`}
+ return `<header class="top"><div class="ttl">${T('Me')}</div>${langBtn()}</header><div class="pad"><div class="prof"><div class="av">M</div><div><b style="font-size:18px">Maria S.</b><div><span class="badge">${T('Verified · 21+')}</span></div></div></div>
+ <div class="menu" style="margin-top:12px"><button data-a="wins">${T('My wins')}<span>${pend?T('{n} to claim',{n:pend}):T('All claimed')}</span></button><button data-a="lang">${T('Language')}<span>${S.lang==='zh'?'中文':'English'}</span></button><button data-a="limits">${T('Spending limit')}<span>${T('{x} / day',{x:peso(S.limit)})}</span></button><button data-a="break">${T('Take a break')}<span>${S.brk?T('On until {d}',{d:brkDate()}):T('Off')}</span></button><button data-a="excl">${T('Self-exclusion')}<span>${T('Info')}</span></button><button data-a="how">${T('How draws work')}<span>${T('Fairness')}</span></button><button data-a="reset">${T('Reset demo')}<span>${T('Start over')}</span></button></div>
+ <p class="small" style="margin-top:16px">${T('Need help with gambling? Talk to someone at a problem-gambling helpline, 24/7. Swerte10 operates under a PAGCOR license. Sample profile for demo.')}</p></div>`}
 
 function vWins(){
- return top('My wins',1)+`<div class="list">${S.wins.map(w=>`<div class="res">${art(w.k)}<div><h4>${esc(w.name)}</h4><div class="small">Code ${w.code}</div><div class="small">${w.st==='pending'?'<b style="color:var(--bad)">Claim within 30 days</b>':esc(w.res)}</div></div>${w.st==='pending'?`<button class="btn" style="width:auto;min-height:40px;padding:0 14px;font-size:14px" data-a="claim" data-id="${w.id}">Claim</button>`:'<span class="badge">Done</span>'}</div>`).join('')}</div>`}
+ return top(T('My wins'),1)+`<div class="list">${S.wins.map(w=>`<div class="res">${art(w.k)}<div><h4>${esc(T(w.name))}</h4><div class="small">${T('Code')} ${w.code}</div><div class="small">${w.st==='pending'?`<b style="color:var(--bad)">${T('Claim within 30 days')}</b>`:esc(resText(w))}</div></div>${w.st==='pending'?`<button class="btn" style="width:auto;min-height:40px;padding:0 14px;font-size:14px" data-a="claim" data-id="${w.id}">${T('Claim')}</button>`:`<span class="badge">${T('Done')}</span>`}</div>`).join('')}</div>`}
 
 function vClaim(){
  const w=S.wins.find(x=>x.id===S.wid);const co=Math.round(w.cash*0.8);
- if(w.st!=='pending')return top('Claim',1)+`<div class="pad" style="text-align:center">${art(w.k,'dart')}<h2 style="margin:16px 0 6px">All done</h2><p class="small">${esc(w.res)}</p><button class="btn" data-a="home">Back to home</button></div>`;
- return top('Claim your prize',1)+`<div style="height:12px"></div>${art(w.k,'dart')}<div class="dh"><h2>${esc(w.name)}</h2><p class="small">Winning code ${w.code}</p></div><div class="pad">
- <button class="opt ${S.claimOpt==='cash'?'on':''}" data-a="copt" data-o="cash"><span class="r"></span><div><b>Cash out ${peso(co)}</b><span class="small">80% of prize value, credited to your balance now</span></div></button>
- <button class="opt ${S.claimOpt==='ship'?'on':''}" data-a="copt" data-o="ship"><span class="r"></span><div><b>Get the prize</b><span class="small">Free delivery in 3–7 days</span></div></button>
- ${S.claimOpt==='ship'?`<label class="field">Full name<input id="cn" value="Maria Santos" autocomplete="name"></label><label class="field">Delivery address<input id="ca" value="123 Rizal St., Quezon City" autocomplete="street-address"></label><label class="field">Mobile number<input id="cp" value="0917 555 0123" autocomplete="tel"></label><p class="demo" style="margin-top:-4px">Sample details for demo.</p>`:'<p class="small">Tax is withheld where the law requires it. Large cash-outs are reviewed before release.</p>'}
- <button class="btn" data-a="doClaim" style="margin-top:8px">${S.claimOpt==='cash'?'Cash out '+peso(co):'Confirm delivery'}</button></div>`}
+ if(w.st!=='pending')return top(T('Claim'),1)+`<div class="pad" style="text-align:center">${art(w.k,'dart')}<h2 style="margin:16px 0 6px">${T('All done')}</h2><p class="small">${esc(resText(w))}</p><button class="btn" data-a="home">${T('Back to home')}</button></div>`;
+ return top(T('Claim your prize'),1)+`<div style="height:12px"></div>${art(w.k,'dart')}<div class="dh"><h2>${esc(T(w.name))}</h2><p class="small">${T('Winning code {c}',{c:w.code})}</p></div><div class="pad">
+ <button class="opt ${S.claimOpt==='cash'?'on':''}" data-a="copt" data-o="cash"><span class="r"></span><div><b>${T('Cash out {x}',{x:peso(co)})}</b><span class="small">${T('80% of prize value, credited to your balance now')}</span></div></button>
+ <button class="opt ${S.claimOpt==='ship'?'on':''}" data-a="copt" data-o="ship"><span class="r"></span><div><b>${T('Get the prize')}</b><span class="small">${T('Free delivery in 3–7 days')}</span></div></button>
+ ${S.claimOpt==='ship'?`<label class="field">${T('Full name')}<input id="cn" value="Maria Santos" autocomplete="name"></label><label class="field">${T('Delivery address')}<input id="ca" value="123 Rizal St., Quezon City" autocomplete="street-address"></label><label class="field">${T('Mobile number')}<input id="cp" value="0917 555 0123" autocomplete="tel"></label><p class="demo" style="margin-top:-4px">${T('Sample details for demo.')}</p>`:`<p class="small">${T('Tax is withheld where the law requires it. Large cash-outs are reviewed before release.')}</p>`}
+ <button class="btn" data-a="doClaim" style="margin-top:8px">${S.claimOpt==='cash'?T('Cash out {x}',{x:peso(co)}):T('Confirm delivery')}</button></div>`}
 
 function vWelcome(){
- return `<div class="welcome"><div class="logo" style="flex:none">Swerte<b>10</b></div><div class="big"><svg viewBox="0 0 240 180" width="100%" style="max-width:300px"><ellipse cx="120" cy="166" rx="90" ry="8" fill="#0003"/><rect x="40" y="40" width="160" height="110" rx="16" fill="#ffcf33"/><rect x="40" y="40" width="160" height="110" rx="16" fill="none" stroke="#e0a800" stroke-width="3"/><circle cx="40" cy="95" r="12" fill="#2340d9"/><circle cx="200" cy="95" r="12" fill="#2340d9"/><path d="M60 95 H180" stroke="#e0a800" stroke-width="3" stroke-dasharray="6 6"/><text x="120" y="80" text-anchor="middle" font-size="30" font-weight="800" fill="#1b1400" font-family="Plus Jakarta Sans,sans-serif">₱10</text><text x="120" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1400" font-family="Plus Jakarta Sans,sans-serif">10000045</text><circle cx="196" cy="34" r="22" fill="#fff"/><path d="M186 34l7 7 13-14" stroke="#12a150" stroke-width="5" fill="none"/></svg></div>
- <h1>₱10 a try. <b>Real prizes.</b></h1><p>Every round has a fixed number of entries. When it fills, a draw you can verify picks the winner.</p>
- <button class="btn sun" data-a="consent">Continue with e-wallet</button><small>21+ only · Gambling can be addictive · Play responsibly</small></div>`}
+ return `<div class="welcome"><div style="display:flex;align-items:center"><div class="logo">Swerte<b>10</b></div>${langBtn()}</div><div class="big"><svg viewBox="0 0 240 180" width="100%" style="max-width:300px"><ellipse cx="120" cy="166" rx="90" ry="8" fill="#0003"/><rect x="40" y="40" width="160" height="110" rx="16" fill="#ffcf33"/><rect x="40" y="40" width="160" height="110" rx="16" fill="none" stroke="#e0a800" stroke-width="3"/><circle cx="40" cy="95" r="12" fill="#2340d9"/><circle cx="200" cy="95" r="12" fill="#2340d9"/><path d="M60 95 H180" stroke="#e0a800" stroke-width="3" stroke-dasharray="6 6"/><text x="120" y="80" text-anchor="middle" font-size="30" font-weight="800" fill="#1b1400" font-family="Plus Jakarta Sans,sans-serif">₱10</text><text x="120" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1400" font-family="Plus Jakarta Sans,sans-serif">10000045</text><circle cx="196" cy="34" r="22" fill="#fff"/><path d="M186 34l7 7 13-14" stroke="#12a150" stroke-width="5" fill="none"/></svg></div>
+ <h1>${T('₱10 a try.')} <b>${T('Real prizes.')}</b></h1><p>${T('Every round has a fixed number of entries. When it fills, a draw you can verify picks the winner.')}</p>
+ <button class="btn sun" data-a="consent">${T('Continue with e-wallet')}</button><small>${T('21+ only · Gambling can be addictive · Play responsibly')}</small></div>`}
+
+const brkDate=()=>{const t=new Date(S.brk);return t.toLocaleDateString(S.lang==='zh'?'zh-CN':'en-US',{month:'short',day:'numeric'})};
 
 function sheets(){
  const s=S.sh;if(!s)return'';let h='';
- if(s==='consent')h=`<h3>Share your details</h3><p class="small">Swerte10 will receive these from your e-wallet's verified profile. No new ID upload needed.</p><div class="checks"><div><i class="ok">✓</i>Name</div><div><i class="ok">✓</i>Date of birth</div><div><i class="ok">✓</i>Verification status</div></div><button class="btn" data-a="allow">Allow and continue</button><button class="btn ghost" style="margin-top:8px" data-a="close">Not now</button><p class="demo">Simulated e-wallet authorization for demo.</p>`;
- if(s==='checking')h=`<h3>Checking your account</h3><div class="checks">${['Identity verified by e-wallet','Age 21 or older','Not on the restricted persons list','No self-exclusion on file'].map((t,i)=>`<div><i class="${i<S.ck?'ok':''}">${i<S.ck?'✓':''}</i>${t}</div>`).join('')}</div>`;
+ if(s==='consent')h=`<h3>${T('Share your details')}</h3><p class="small">${T("Swerte10 will receive these from your e-wallet's verified profile. No new ID upload needed.")}</p><div class="checks"><div><i class="ok">✓</i>${T('Name')}</div><div><i class="ok">✓</i>${T('Date of birth')}</div><div><i class="ok">✓</i>${T('Verification status')}</div></div><button class="btn" data-a="allow">${T('Allow and continue')}</button><button class="btn ghost" style="margin-top:8px" data-a="close">${T('Not now')}</button><p class="demo">${T('Simulated e-wallet authorization for demo.')}</p>`;
+ if(s==='checking')h=`<h3>${T('Checking your account')}</h3><div class="checks">${['Identity verified by e-wallet','Age 21 or older','Not on the restricted persons list','No self-exclusion on file'].map((t,i)=>`<div><i class="${i<S.ck?'ok':''}">${i<S.ck?'✓':''}</i>${T(t)}</div>`).join('')}</div>`;
  if(s==='join'){const p=per(S.pid);const left=Math.min(p.total-p.sold,cap(p)-mineN(p));const q=Math.min(S.qty,Math.max(left,0));const cost=q*10;const usef=S.pay==='free';
-  const block=S.brk?'You are on a break until '+S.brk+'.':left<=0?'You have reached the max entries for this round.':(!usef&&S.spent+cost>S.limit)?'This would go over your daily spend limit.':'';
-  h=`<h3>Join round ${p.round}</h3><p class="small">${esc(p.name)} · max ${cap(p)} entries per player</p><div class="stepper"><button data-a="q" data-d="-1" aria-label="Fewer">−</button><output>${q}</output><button data-a="q" data-d="1" aria-label="More">+</button></div><div class="picks">${[1,5,10,20].map(v=>`<button class="${S.qty===v?'on':''}" data-a="qs" data-v="${v}">${v}</button>`).join('')}</div>
-  <button class="opt ${!usef?'on':''}" data-a="pay" data-p="bal"><span class="r"></span><div><b>Balance</b><span class="small">${peso(S.bal)} available</span></div></button>
-  <button class="opt ${usef?'on':''}" data-a="pay" data-p="free" ${S.free?'':'disabled'}><span class="r"></span><div><b>Free entries</b><span class="small">${S.free} available</span></div></button>
+  const block=S.brk?T('You are on a break until {d}.',{d:brkDate()}):left<=0?T('You have reached the max entries for this round.'):(!usef&&S.spent+cost>S.limit)?T('This would go over your daily spend limit.'):'';
+  h=`<h3>${T('Join round {r}',{r:p.round})}</h3><p class="small">${T('{name} · max {n} entries per player',{name:nm(p),n:cap(p)})}</p><div class="stepper"><button data-a="q" data-d="-1" aria-label="${T('Fewer')}">−</button><output>${q}</output><button data-a="q" data-d="1" aria-label="${T('More')}">+</button></div><div class="picks">${[1,5,10,20].map(v=>`<button class="${S.qty===v?'on':''}" data-a="qs" data-v="${v}">${v}</button>`).join('')}</div>
+  <button class="opt ${!usef?'on':''}" data-a="pay" data-p="bal"><span class="r"></span><div><b>${T('Balance')}</b><span class="small">${T('{x} available',{x:peso(S.bal)})}</span></div></button>
+  <button class="opt ${usef?'on':''}" data-a="pay" data-p="free" ${S.free?'':'disabled'}><span class="r"></span><div><b>${T('Free entries')}</b><span class="small">${T('{n} available',{n:S.free})}</span></div></button>
   ${block?`<div class="warnbox">${block}</div>`:''}
-  ${!usef&&S.bal<cost&&!block?`<div class="warnbox">Not enough balance. Top up from ₱500.</div><button class="btn sun" data-a="topup">Top up</button>`:`<button class="btn" data-a="buy" ${block||(usef&&S.free<q)||q<1?'disabled':''}>${usef?'Use '+q+' free entries':'Pay '+peso(cost)}</button>`}`}
- if(s==='topup')h=`<h3>Top up</h3><p class="small">${S.firstDep?'Your first top-up is at least ₱500, as required by PAGCOR.':'Choose an amount.'}</p><div class="picks" style="margin-top:12px">${[500,1000,2000,5000].map(v=>`<button class="${S.topAmt===v?'on':''}" data-a="ta" data-v="${v}">${peso(v)}</button>`).join('')}</div><button class="opt on"><span class="r"></span><div><b>E-wallet</b><span class="small">Pay from your linked e-wallet</span></div></button><button class="btn" data-a="doTop">Top up ${peso(S.topAmt)}</button><p class="demo">Simulated payment for demo. No real money moves.</p>`;
- if(s==='withdraw')h=`<h3>Withdraw</h3><p class="small">Sent to your linked e-wallet. Large amounts are reviewed first.</p><label class="field" style="margin-top:12px">Amount<input id="wa" type="number" inputmode="numeric" min="100" value="${Math.min(S.bal,500)}"></label><button class="btn" data-a="doWd" ${S.bal<100?'disabled':''}>Withdraw</button>${S.bal<100?'<p class="small">Minimum withdrawal is ₱100.</p>':''}`;
- if(s==='how')h=`<h3>How the winner is picked</h3><div class="checks"><div><i class="ok">1</i>Before sales start, we lock a secret code and show its fingerprint. It can't be changed later.</div><div><i class="ok">2</i>When all entries are sold, we add the next public random number from drand, a global service nobody controls, not even us.</div><div><i class="ok">3</i>Both are combined into one number. Lucky number = remainder after dividing by total entries, plus 1.</div></div><p class="small">Tap Verify on any result to re-check it on your own phone.</p><button class="btn" data-a="close">Got it</button>`;
- if(s==='verify'){const v=S.vr||{};const p=per(S.vid);
-  h=`<h3>Verify round ${p.round}</h3><p class="small">${esc(p.name)} · checked on this device</p>
-  <div class="vstep"><i class="${v.a===1?'ok':v.a===0?'no':''}">${v.a===1?'✓':v.a===0?'✕':'1'}</i><div><b>Secret code matches its fingerprint</b><div class="hash">${p.seed}</div></div></div>
-  <div class="vstep"><i class="${v.b===1?'ok':v.b===0?'no':''}">${v.b===1?'✓':v.b===0?'✕':'2'}</i><div><b>Entry list unchanged</b><div class="small">${p.ent.length.toLocaleString()} purchases, ${p.total.toLocaleString()} entries</div><div class="hash">${p.eh}</div></div></div>
-  <div class="vstep"><i class="ok">✓</i><div><b>Public random number</b><div class="small">drand round #${p.drand.toLocaleString()} (simulated in demo)</div><div class="hash">${p.entropy}</div></div></div>
-  <div class="vstep"><i class="${v.c===1?'ok':v.c===0?'no':''}">${v.c===1?'✓':v.c===0?'✕':'3'}</i><div><b>Lucky number recalculated</b><div class="small">${v.n?`HMAC result mod ${p.total} + 1 = ${v.n} → code ${code(v.n)}`:'Tap Run check'}</div></div></div>
-  <button class="btn" data-a="runV" style="margin-top:12px">${v.done?'Run again':'Run check'}</button><button class="btn ghost" style="margin-top:8px" data-a="close">Close</button>`}
- if(s==='limits')h=`<h3>Daily spend limit</h3><p class="small">Lowering takes effect now. Raising takes effect after 24 hours.</p><div class="picks" style="margin-top:12px">${[500,1000,2000,5000].map(v=>`<button class="${S.limit===v?'on':''}" data-a="lim" data-v="${v}">${peso(v)}</button>`).join('')}</div><button class="btn" data-a="close">Done</button>`;
- if(s==='break')h=`<h3>Take a break</h3><p class="small">You won't be able to join rounds or top up during the break. Withdrawals stay open.</p><div class="picks" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">${['24 hours','7 days','30 days'].map(v=>`<button data-a="brk" data-v="${v}">${v}</button>`).join('')}</div>${S.brk?'<button class="btn ghost" data-a="brk" data-v="">End break (demo)</button>':''}`;
- if(s==='excl')h=`<h3>Self-exclusion</h3><p class="small">Self-exclusion blocks your account on Swerte10 and is shared with PAGCOR's restricted persons list. It lasts at least 6 months and can't be undone early.</p><button class="btn ghost" data-a="close">Close</button><p class="demo">Information only in this demo.</p>`;
+  ${!usef&&S.bal<cost&&!block?`<div class="warnbox">${T('Not enough balance. Top up from ₱500.')}</div><button class="btn sun" data-a="topup">${T('Top up')}</button>`:`<button class="btn" data-a="buy" ${block||(usef&&S.free<q)||q<1?'disabled':''}>${usef?T('Use {q} free entries',{q}):T('Pay {x}',{x:peso(cost)})}</button>`}`}
+ if(s==='topup')h=`<h3>${T('Top up')}</h3><p class="small">${S.firstDep?T('Your first top-up is at least ₱500, as required by PAGCOR.'):T('Choose an amount.')}</p><div class="picks" style="margin-top:12px">${[500,1000,2000,5000].map(v=>`<button class="${S.topAmt===v?'on':''}" data-a="ta" data-v="${v}">${peso(v)}</button>`).join('')}</div><button class="opt on"><span class="r"></span><div><b>${T('E-wallet')}</b><span class="small">${T('Pay from your linked e-wallet')}</span></div></button><button class="btn" data-a="doTop">${T('Top up {x}',{x:peso(S.topAmt)})}</button><p class="demo">${T('Simulated payment for demo. No real money moves.')}</p>`;
+ if(s==='withdraw')h=`<h3>${T('Withdraw')}</h3><p class="small">${T('Sent to your linked e-wallet. Large amounts are reviewed first.')}</p><label class="field" style="margin-top:12px">${T('Amount')}<input id="wa" type="number" inputmode="numeric" min="100" value="${Math.min(S.bal,500)}"></label><button class="btn" data-a="doWd" ${S.bal<100?'disabled':''}>${T('Withdraw')}</button>${S.bal<100?`<p class="small">${T('Minimum withdrawal is ₱100.')}</p>`:''}`;
+ if(s==='how')h=`<h3>${T('How the winner is picked')}</h3><div class="checks">${["Before sales start, we lock a secret code and show its fingerprint. It can't be changed later.",'When all entries are sold, we add the next public random number from drand, a global service nobody controls, not even us.','Both are combined into one number. Lucky number = remainder after dividing by total entries, plus 1.'].map((t,i)=>`<div><i class="ok">${i+1}</i>${T(t)}</div>`).join('')}</div><p class="small">${T('Tap Verify on any result to re-check it on your own phone.')}</p><button class="btn" data-a="close">${T('Got it')}</button>`;
+ if(s==='verify'){const v=S.vr||{};const p=per(S.vid);const mk=x=>x===1?'ok':x===0?'no':'',sy=(x,n)=>x===1?'✓':x===0?'✕':n;
+  h=`<h3>${T('Verify round {r}',{r:p.round})}</h3><p class="small">${T('{name} · checked on this device',{name:nm(p)})}</p>
+  <div class="vstep"><i class="${mk(v.a)}">${sy(v.a,1)}</i><div><b>${T('Secret code matches its fingerprint')}</b><div class="hash">${p.seed}</div></div></div>
+  <div class="vstep"><i class="${mk(v.b)}">${sy(v.b,2)}</i><div><b>${T('Entry list unchanged')}</b><div class="small">${T('{a} purchases, {b} entries',{a:p.ent.length.toLocaleString(),b:p.total.toLocaleString()})}</div><div class="hash">${p.eh}</div></div></div>
+  <div class="vstep"><i class="ok">✓</i><div><b>${T('Public random number')}</b><div class="small">${T('drand round #{n} (simulated in demo)',{n:p.drand.toLocaleString()})}</div><div class="hash">${p.entropy}</div></div></div>
+  <div class="vstep"><i class="${mk(v.c)}">${sy(v.c,3)}</i><div><b>${T('Lucky number recalculated')}</b><div class="small">${v.n?T('HMAC result mod {t} + 1 = {n} → code {c}',{t:p.total,n:v.n,c:code(v.n)}):T('Tap Run check')}</div></div></div>
+  <button class="btn" data-a="runV" style="margin-top:12px">${T(v.done?'Run again':'Run check')}</button><button class="btn ghost" style="margin-top:8px" data-a="close">${T('Close')}</button>`}
+ if(s==='limits')h=`<h3>${T('Daily spend limit')}</h3><p class="small">${T('Lowering takes effect now. Raising takes effect after 24 hours.')}</p><div class="picks" style="margin-top:12px">${[500,1000,2000,5000].map(v=>`<button class="${S.limit===v?'on':''}" data-a="lim" data-v="${v}">${peso(v)}</button>`).join('')}</div><button class="btn" data-a="close">${T('Done')}</button>`;
+ if(s==='break')h=`<h3>${T('Take a break')}</h3><p class="small">${T("You won't be able to join rounds or top up during the break. Withdrawals stay open.")}</p><div class="picks" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">${[['24 hours',1],['7 days',7],['30 days',30]].map(([v,dd])=>`<button data-a="brk" data-v="${dd}">${T(v)}</button>`).join('')}</div>${S.brk?`<button class="btn ghost" data-a="brk" data-v="0">${T('End break (demo)')}</button>`:''}`;
+ if(s==='excl')h=`<h3>${T('Self-exclusion')}</h3><p class="small">${T("Self-exclusion blocks your account on Swerte10 and is shared with PAGCOR's restricted persons list. It lasts at least 6 months and can't be undone early.")}</p><button class="btn ghost" data-a="close">${T('Close')}</button><p class="demo">${T('Information only in this demo.')}</p>`;
  return `<div class="dim" data-a="dimclose"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`}
 
+const FLOWS=[['onboard','Sign up with e-wallet'],['join','Join a round'],['draw','Watch a live draw'],['verify','Verify a result'],['claim','Claim or cash out a prize'],['invite','Invite friends'],['wallet','Wallet and top-up'],['limits','Spending limits']];
 function render(){
+ document.documentElement.lang=S.lang==='zh'?'zh-CN':'en';
+ $('#glang').textContent=S.lang==='zh'?'English':'中文';$('#gt').textContent=T('Swerte10 H5 demo');$('#gp').textContent=T('₱10 per entry, real prizes, verifiable draws. Jump to any core flow:');$('#gs').textContent=T('Demo build for internal review. Sample data, no real money, payments simulated.');
+ $('#guide').innerHTML=FLOWS.map(([f,t])=>`<li><button data-a="jump" data-f="${f}">${T(t)}</button></li>`).join('');
  const tabs=['home','results','invite','wallet','me'],lbl={home:'Home',results:'Results',invite:'Invite',wallet:'Wallet',me:'Me'};
  let v='';const sc=S.scr;
  if(sc==='welcome')v=vWelcome();else if(sc==='detail')v=vDetail();else if(sc==='draw')v=vDraw();else if(sc==='wins')v=vWins();else if(sc==='claim')v=vClaim();
  else v={home:vHome,results:vResults,invite:vInvite,wallet:vWallet,me:vMe}[S.tab]();
  $('#scr').innerHTML=v;
- const showNav=!['welcome','draw'].includes(sc);
- $('#nav').style.display=showNav?'':'none';
- $('#nav').innerHTML=tabs.map(t=>`<button class="${sc==='tabs'&&S.tab===t?'on':''}" data-a="tab" data-t="${t}">${IC[t]}${lbl[t]}</button>`).join('');
+ $('#nav').style.display=['welcome','draw'].includes(sc)?'none':'';
+ $('#nav').innerHTML=tabs.map(t=>`<button class="${sc==='tabs'&&S.tab===t?'on':''}" data-a="tab" data-t="${t}">${IC[t]}${T(lbl[t])}</button>`).join('');
  document.querySelectorAll('.dim').forEach(e=>e.remove());
  if(S.sh)$('#phone').insertAdjacentHTML('beforeend',sheets());
 }
 
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function runDraw(p){
- S.dr={stage:0};go('draw');
- await new Promise(r=>setTimeout(r,1200));p.eh=await sha(listStr(p));S.dr.stage=1;p.drand=5412000+Math.floor(Math.random()*90000);render();
- await new Promise(r=>setTimeout(r,2000));S.dr.stage=2;render();
+ S.pid=p.id;S.dr={stage:0};go('draw');
+ await wait(1200);p.eh=await sha(listStr(p));S.dr.stage=1;p.drand=5412000+Math.floor(Math.random()*90000);render();
+ await wait(2000);S.dr.stage=2;render();
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const t=setInterval(()=>{const e=$('#rnum');if(e)e.textContent=code(1+Math.floor(Math.random()*p.total))},70);
- await draw(p);await new Promise(r=>setTimeout(r,reduce?300:1800));clearInterval(t);
+ await draw(p);await wait(reduce?300:1800);clearInterval(t);
  p.at='Just now';S.periods=S.periods.filter(x=>x.id!==p.id);S.results.push(p);
  const tpl=PRIZES.find(x=>x.k===p.k);const np=await newPeriod(tpl,p.round+1,Math.floor(p.total*0.3));S.periods.splice(PRIZES.indexOf(tpl),0,np);
  if(p.winner==='you')S.wins.push({id:p.id,name:p.name,k:p.k,cash:p.cash,code:code(p.win),st:'pending'});
  S.dr.stage=3;render();
 }
+const demoP=()=>S.periods.find(p=>p.k==='rice');
 
 async function act(a,el,ev){
  const d=el.dataset;
- if(a==='tab'){S.tab=d.t;go('tabs')}
- else if(a==='back'){if(S.scr==='claim'){go('wins')}else go('tabs')}
+ if(a==='lang'){S.lang=S.lang==='zh'?'en':'zh';render()}
+ else if(a==='tab'){S.tab=d.t;go('tabs')}
+ else if(a==='back'){if(S.scr==='claim')go('wins');else go('tabs')}
  else if(a==='home'){S.tab='home';go('tabs')}
  else if(a==='cat'){S.cat=d.c;render()}
  else if(a==='open'){go('detail',{pid:d.id})}
  else if(a==='consent'){S.sh='consent';render()}
- else if(a==='allow'){S.sh='checking';S.ck=0;render();for(let i=1;i<=4;i++){await new Promise(r=>setTimeout(r,450));S.ck=i;render()}await new Promise(r=>setTimeout(r,400));S.tab='home';go('tabs');toast('Welcome! 3 free entries added.')}
+ else if(a==='allow'){S.sh='checking';S.ck=0;render();for(let i=1;i<=4;i++){await wait(450);S.ck=i;render()}await wait(400);S.tab='home';go('tabs');toast(T('Welcome! 3 free entries added.'))}
  else if(a==='close'){S.sh=null;render()}
  else if(a==='dimclose'){if(el===ev.target&&S.sh!=='checking'){S.sh=null;render()}}
  else if(a==='join'){S.sh='join';S.pay=S.bal<10&&S.free?'free':'bal';S.qty=S.pay==='free'?Math.min(S.free,5):5;render()}
@@ -380,48 +445,48 @@ async function act(a,el,ev){
  else if(a==='qs'){S.qty=+d.v;render()}
  else if(a==='pay'){if(d.p==='free'&&!S.free)return;S.pay=d.p;render()}
  else if(a==='buy'){const p=per(S.pid);const left=Math.min(p.total-p.sold,cap(p)-mineN(p));const q=Math.min(S.qty,left);if(q<1)return;
-  if(S.pay==='free'){S.free-=q;S.txns.push({t:'Joined round '+p.round,d:q+' free entries · '+p.name,a:0})}else{S.bal-=q*10;S.spent+=q*10;S.txns.push({t:'Joined round '+p.round,d:q+' entries · '+p.name,a:-q*10})}
-  const s=p.sold+1;p.ent.push({s,e:p.sold+q,u:'you'});p.sold+=q;S.sh=null;render();toast(`You're in! Codes ${code(s)}${q>1?'–'+code(s+q-1):''}`);
+  const free=S.pay==='free';if(free)S.free-=q;else{S.bal-=q*10;S.spent+=q*10}
+  S.txns.push({k:'join',r:p.round,q,name:p.name,free,a:free?0:-q*10});
+  const s=p.sold+1;p.ent.push({s,e:p.sold+q,u:'you'});p.sold+=q;S.sh=null;render();toast(T("You're in! Codes {c}",{c:code(s)+(q>1?'–'+code(s+q-1):'')}));
   if(p.sold>=p.total)runDraw(p)}
- else if(a==='sim'){const p=per(S.pid);toast('Other players are joining…');fill(p,p.total);render();setTimeout(()=>runDraw(p),700)}
- else if(a==='topup'){if(S.brk){toast('Top-ups are paused during your break.');return}S.sh='topup';S.topAmt=500;render()}
+ else if(a==='sim'){const p=per(S.pid);toast(T('Other players are joining…'));fill(p,p.total);render();setTimeout(()=>runDraw(p),700)}
+ else if(a==='topup'){if(S.brk){toast(T('Top-ups are paused during your break.'));return}S.sh='topup';S.topAmt=500;render()}
  else if(a==='ta'){S.topAmt=+d.v;render()}
- else if(a==='doTop'){S.bal+=S.topAmt;S.firstDep=false;S.txns.push({t:'Top up',d:'From e-wallet',a:S.topAmt});const back=S.scr==='detail';S.sh=back?'join':null;if(back)S.pay='bal';render();toast(peso(S.topAmt)+' added to your balance')}
+ else if(a==='doTop'){S.bal+=S.topAmt;S.firstDep=false;S.txns.push({k:'top',a:S.topAmt});const back=S.scr==='detail';S.sh=back?'join':null;if(back)S.pay='bal';render();toast(T('{x} added to your balance',{x:peso(S.topAmt)}))}
  else if(a==='withdraw'){S.sh='withdraw';render()}
- else if(a==='doWd'){const v=Math.floor(+$('#wa').value||0);if(v<100||v>S.bal){toast('Enter ₱100 up to your balance.');return}S.bal-=v;S.txns.push({t:'Withdrawal',d:'To e-wallet',a:-v});S.sh=null;render();toast(peso(v)+' sent to your e-wallet')}
+ else if(a==='doWd'){const v=Math.floor(+$('#wa').value||0);if(v<100||v>S.bal){toast(T('Enter ₱100 up to your balance.'));return}S.bal-=v;S.txns.push({k:'wd',a:-v});S.sh=null;render();toast(T('{x} sent to your e-wallet',{x:peso(v)}))}
  else if(a==='how'){S.sh='how';render()}
  else if(a==='verify'){S.vid=d.id;S.vr={};S.sh='verify';render()}
  else if(a==='runV'){const p=per(S.vid);S.vr={};render();
-  const c1=(await sha(unhex(p.seed)))===p.commit;S.vr.a=c1?1:0;render();await new Promise(r=>setTimeout(r,350));
-  const c2=(await sha(listStr(p)))===p.eh;S.vr.b=c2?1:0;render();await new Promise(r=>setTimeout(r,350));
+  S.vr.a=(await sha(unhex(p.seed)))===p.commit?1:0;render();await wait(350);
+  S.vr.b=(await sha(listStr(p)))===p.eh?1:0;render();await wait(350);
   const h=await hmac(p.seed,`${p.id}|${p.eh}|${p.entropy}`);const n=Number(BigInt('0x'+h)%BigInt(p.total))+1;S.vr.n=n;S.vr.c=n===p.win?1:0;S.vr.done=1;render()}
- else if(a==='copy'){try{await navigator.clipboard.writeText('https://swerte10.ph/i/MARIA2026');toast('Link copied')}catch(e){toast('Copy not available here')}}
- else if(a==='friend'){if(S.boost<3){S.boost++;S.free++;S.txns.push({t:'Friend helped',d:'+1 free entry',a:0});render();toast('A friend joined! +1 free entry')}}
+ else if(a==='copy'){try{await navigator.clipboard.writeText('https://swerte10.ph/i/MARIA2026');toast(T('Link copied'))}catch(e){toast(T('Copy not available here'))}}
+ else if(a==='friend'){if(S.boost<3){S.boost++;S.free++;S.txns.push({k:'friend',a:0});render();toast(T('A friend joined! +1 free entry'))}}
  else if(a==='wins'){go('wins')}
  else if(a==='claim'||a==='claimNow'){const id=a==='claimNow'?S.pid:d.id;S.claimOpt='cash';go('claim',{wid:id})}
  else if(a==='copt'){S.claimOpt=d.o;render()}
- else if(a==='doClaim'){const w=S.wins.find(x=>x.id===S.wid);if(S.claimOpt==='cash'){const co=Math.round(w.cash*0.8);S.bal+=co;S.txns.push({t:'Prize cash-out',d:w.name+' · code '+w.code,a:co});w.res='Cashed out '+peso(co)+' to your balance'}else{w.res='Delivery booked, arriving in 3–7 days'}w.st='done';render();toast(w.res)}
+ else if(a==='doClaim'){const w=S.wins.find(x=>x.id===S.wid);if(S.claimOpt==='cash'){const co=Math.round(w.cash*0.8);S.bal+=co;S.txns.push({k:'cash',name:w.name,c:w.code,a:co});w.res={k:'cash',x:co}}else w.res={k:'ship'};w.st='done';render();toast(resText(w))}
  else if(a==='limits'){S.sh='limits';render()}
- else if(a==='lim'){if(+d.v>S.limit)toast('Higher limit takes effect in 24 hours (applied now for demo)');S.limit=+d.v;render()}
+ else if(a==='lim'){if(+d.v>S.limit)toast(T('Higher limit takes effect in 24 hours (applied now for demo)'));S.limit=+d.v;render()}
  else if(a==='break'){S.sh='break';render()}
- else if(a==='brk'){S.brk=d.v?(()=>{const t=new Date();t.setDate(t.getDate()+({'24 hours':1,'7 days':7,'30 days':30}[d.v]));return t.toLocaleDateString('en-US',{month:'short',day:'numeric'})})():null;S.sh=null;render();toast(S.brk?'Break started':'Break ended')}
+ else if(a==='brk'){const n=+d.v;if(n){const t=new Date();t.setDate(t.getDate()+n);S.brk=t.getTime()}else S.brk=null;S.sh=null;render();toast(T(S.brk?'Break started':'Break ended'))}
  else if(a==='excl'){S.sh='excl';render()}
  else if(a==='reset'){await init();render()}
  else if(a==='jump'){const f=d.f;
-  if(f==='onboard'){await init();render()}
-  else{if(S.scr==='welcome'){S.scr='tabs'}S.sh=null;
-   if(f==='join'){go('detail',{pid:S.periods.find(p=>p.k==='cash').id})}
-   if(f==='draw'){const p=S.periods.find(p=>p.k==='cash');if(!mineN(p)){const q=Math.min(5,p.total-p.sold);p.ent.push({s:p.sold+1,e:p.sold+q,u:'you'});p.sold+=q}S.pid=p.id;fill(p,p.total);runDraw(p)}
-   if(f==='verify'){S.tab='results';go('tabs');S.vid=S.results[S.results.length-1].id;S.vr={};S.sh='verify';render()}
-   if(f==='claim'){go('wins')}
-   if(f==='invite'){S.tab='invite';go('tabs')}
-   if(f==='wallet'){S.tab='wallet';go('tabs')}
-   if(f==='limits'){S.tab='me';go('tabs');S.sh='limits';render()}}}
+  if(f==='onboard'){await init();render();return}
+  if(S.scr==='welcome')S.scr='tabs';S.sh=null;
+  if(f==='join')go('detail',{pid:demoP().id});
+  if(f==='draw'){const p=demoP();if(!mineN(p)){const q=Math.min(5,p.total-p.sold);p.ent.push({s:p.sold+1,e:p.sold+q,u:'you'});p.sold+=q}fill(p,p.total);runDraw(p)}
+  if(f==='verify'){S.tab='results';go('tabs');S.vid=S.results[S.results.length-1].id;S.vr={};S.sh='verify';render()}
+  if(f==='claim')go('wins');
+  if(f==='invite'){S.tab='invite';go('tabs')}
+  if(f==='wallet'){S.tab='wallet';go('tabs')}
+  if(f==='limits'){S.tab='me';go('tabs');S.sh='limits';render()}}
 }
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;act(el.dataset.a,el,e)});
-$('#guide').innerHTML=[['onboard','Sign up with e-wallet'],['join','Join a round'],['draw','Watch a live draw'],['verify','Verify a result'],['claim','Claim or cash out a prize'],['invite','Invite friends'],['wallet','Wallet and top-up'],['limits','Spending limits']].map(([f,t])=>`<li><button data-a="jump" data-f="${f}">${t}</button></li>`).join('');
-const snap=()=>{const c=JSON.parse(JSON.stringify(S));c.sh=c.sh==='checking'?null:c.sh;if(c.scr==='draw')c.scr='tabs';return c};
-const start=async d=>{if(d&&d.periods){S=d}else await init();render();window.claude?.hot?.snapshot?.(snap)};
+const snap=()=>{const c=JSON.parse(JSON.stringify(S));if(c.sh==='checking')c.sh=null;if(c.scr==='draw')c.scr='tabs';return c};
+const start=async d=>{if(d&&d.periods&&d.v===2){S=d}else await init();render();window.claude?.hot?.snapshot?.(snap)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
