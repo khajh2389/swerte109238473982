@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swerte10 H5 demo</title>
+<title>Swerte10 demo</title>
 <meta name="claude:search" content="A clickable mobile H5 demo of Swerte10, a prize-draw app where each entry costs 10 pesos and every round fills up before a verifiable draw. You can sign in through an e-wallet, join a round, watch the draw, verify the result, claim or cash out a prize, invite friends for free entries and set spending limits. It looks like a phone app with a blue header, prize cards with progress bars and a bottom tab bar. Similar to one-peso treasure hunt or raffle apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -237,7 +237,7 @@ const ZH={
 "Self-exclusion blocks your account on Swerte10 and is shared with PAGCOR's restricted persons list. It lasts at least 6 months and can't be undone early.":'自我禁入会冻结你在 Swerte10 的账户，并同步至 PAGCOR 受限人员名单。期限至少 6 个月，不能提前解除。','Information only in this demo.':'本演示仅作说明。',
 'Welcome! 3 free entries added.':'欢迎！已赠送 3 个免费码。',"You're in! Codes {c}":'参与成功！号码 {c}','Other players are joining…':'其他玩家正在参与…','Top-ups are paused during your break.':'暂停期间无法充值。','{x} added to your balance':'{x} 已存入余额','Enter ₱100 up to your balance.':'请输入 ₱100 至余额之间的金额。','{x} sent to your e-wallet':'{x} 已转至电子钱包',
 'Link copied':'链接已复制','Copy not available here':'此处无法复制','A friend joined! +1 free entry':'好友已助力！+1 个免费码','Higher limit takes effect in 24 hours (applied now for demo)':'调高的限额 24 小时后生效（演示中立即生效）','Break started':'已开始暂停','Break ended':'已结束暂停',
-'Swerte10 H5 demo':'Swerte10 H5 演示','₱10 per entry, real prizes, verifiable draws. Jump to any core flow:':'每码 ₱10，真实奖品，开奖可验证。可直接跳到任一核心流程：',
+'Swerte10 demo':'Swerte10 演示','₱10 per entry, real prizes, verifiable draws. Jump to any core flow:':'每码 ₱10，真实奖品，开奖可验证。可直接跳到任一核心流程：',
 'Sign up with e-wallet':'用电子钱包注册','Join a round':'参与一期','Watch a live draw':'观看开奖','Verify a result':'验证结果','Claim or cash out a prize':'领奖或变现','Wallet and top-up':'钱包与充值','Spending limits':'消费限额',
 'Demo build for internal review. Sample data, no real money, payments simulated.':'内部评审用演示版。示例数据，无真实资金，支付为模拟。','Back':'返回','Fewer':'减少','More':'增加'};
 const T=(s,o={})=>((S&&S.lang==='zh'&&ZH[s])||s).replace(/\{(\w+)\}/g,(m,k)=>o[k]??m);
@@ -348,7 +348,7 @@ function vWallet(){
 
 function vMe(){
  const pend=S.wins.filter(w=>w.st==='pending').length;
- return `<header class="top"><div class="ttl">${T('Me')}</div>${langBtn()}</header><div class="pad"><div class="prof"><div class="av">M</div><div><b style="font-size:18px">Maria S.</b><div><span class="badge">${T('Verified · 21+')}</span></div></div></div>
+ return `<header class="top"><div class="ttl">${T('Me')}</div>${langBtn()}</header><div class="pad"><div class="prof"><div class="av">O</div><div><b style="font-size:18px">Owen</b><div><span class="badge">${T('Verified · 21+')}</span></div></div></div>
  <div class="menu" style="margin-top:12px"><button data-a="wins">${T('My wins')}<span>${pend?T('{n} to claim',{n:pend}):T('All claimed')}</span></button><button data-a="lang">${T('Language')}<span>${S.lang==='zh'?'中文':'English'}</span></button><button data-a="limits">${T('Spending limit')}<span>${T('{x} / day',{x:peso(S.limit)})}</span></button><button data-a="break">${T('Take a break')}<span>${S.brk?T('On until {d}',{d:brkDate()}):T('Off')}</span></button><button data-a="excl">${T('Self-exclusion')}<span>${T('Info')}</span></button><button data-a="how">${T('How draws work')}<span>${T('Fairness')}</span></button><button data-a="reset">${T('Reset demo')}<span>${T('Start over')}</span></button></div>
  <p class="small" style="margin-top:16px">${T('Need help with gambling? Talk to someone at a problem-gambling helpline, 24/7. Swerte10 operates under a PAGCOR license. Sample profile for demo.')}</p></div>`}
 
@@ -400,7 +400,7 @@ function sheets(){
 const FLOWS=[['onboard','Sign up with e-wallet'],['join','Join a round'],['draw','Watch a live draw'],['verify','Verify a result'],['claim','Claim or cash out a prize'],['invite','Invite friends'],['wallet','Wallet and top-up'],['limits','Spending limits']];
 function render(){
  document.documentElement.lang=S.lang==='zh'?'zh-CN':'en';
- $('#glang').textContent=S.lang==='zh'?'English':'中文';$('#gt').textContent=T('Swerte10 H5 demo');$('#gp').textContent=T('₱10 per entry, real prizes, verifiable draws. Jump to any core flow:');$('#gs').textContent=T('Demo build for internal review. Sample data, no real money, payments simulated.');
+ $('#glang').textContent=S.lang==='zh'?'English':'中文';$('#gt').textContent=T('Swerte10 demo');$('#gp').textContent=T('₱10 per entry, real prizes, verifiable draws. Jump to any core flow:');$('#gs').textContent=T('Demo build for internal review. Sample data, no real money, payments simulated.');
  $('#guide').innerHTML=FLOWS.map(([f,t])=>`<li><button data-a="jump" data-f="${f}">${T(t)}</button></li>`).join('');
  const tabs=['home','results','invite','wallet','me'],lbl={home:'Home',results:'Results',invite:'Invite',wallet:'Wallet',me:'Me'};
  let v='';const sc=S.scr;
