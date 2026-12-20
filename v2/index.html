@@ -165,6 +165,15 @@ input{font:inherit;font-size:16px}
 .checks div{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--cream);font-weight:700}
 .checks i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-style:normal;font-size:14px;background:var(--line)}
 .checks i.ok{background:var(--green);color:#fff}
+.wsvg .rays{transform-origin:130px 112px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wsvg .b1{animation:blink 1s steps(1) infinite}.wsvg .b2{animation:blink 1s steps(1) infinite -.5s}
+@keyframes blink{50%{opacity:.2}}
+.wsvg .float{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.wsvg .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.3);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.wsvg *{animation:none!important}}
 /* draw */
 .drawwrap{min-height:100%;background:radial-gradient(circle at 50% 35%,#6c1d9a,var(--night) 65%);color:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
 .drawwrap h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;color:var(--gold)}
@@ -422,7 +431,44 @@ function vClaim(){
  <button class="btn ${o==='cash'?'':'orange'}" data-a="doClaim" style="margin-top:8px">${o==='cash'?T('Cash out {x} to Maya',{x:peso(co)}):o==='code'?T('Send my code'):T('Confirm delivery')}</button></div>`}
 
 function vWelcome(){
- return `<div class="welcome"><div style="display:flex;align-items:center"><div class="logo">Swerte<b>10</b></div>${langBtn()}</div><div class="big"><svg viewBox="0 0 240 190" width="100%" style="max-width:300px"><ellipse cx="120" cy="178" rx="92" ry="9" fill="#0003"/><circle cx="58" cy="60" r="20" fill="#ffc531" stroke="#d98e00" stroke-width="4"/><text x="58" y="68" text-anchor="middle" font-size="22" fill="#d98e00" font-family="Lilita One,sans-serif">₱</text><circle cx="196" cy="44" r="16" fill="#ffc531" stroke="#d98e00" stroke-width="4"/><rect x="40" y="70" width="160" height="104" rx="22" fill="#6c1d9a" stroke="#ffc531" stroke-width="5"/><g font-family="Lilita One,sans-serif" font-size="34" text-anchor="middle"><rect x="56" y="88" width="38" height="52" rx="8" fill="#fff"/><text x="75" y="126" fill="#f0441c">1</text><rect x="101" y="88" width="38" height="52" rx="8" fill="#fff"/><text x="120" y="126" fill="#f0441c">0</text><rect x="146" y="88" width="38" height="52" rx="8" fill="#fff"/><text x="165" y="126" fill="#14b85f">₱</text></g><rect x="70" y="150" width="100" height="12" rx="6" fill="#ffc531"/><circle cx="210" cy="96" r="9" fill="#ffc531"/><path d="M210 105 V150" stroke="#ffc531" stroke-width="6" stroke-linecap="round"/></svg></div>
+ return `<div class="welcome"><div style="display:flex;align-items:center"><div class="logo">Swerte<b>10</b></div>${langBtn()}</div><div class="big"><svg class="wsvg" viewBox="0 0 260 230" width="100%" style="max-width:320px" aria-hidden="true">
+<defs>
+<radialGradient id="wray" gradientUnits="userSpaceOnUse" cx="130" cy="112" r="118"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="wglow"><stop offset="0" stop-color="#ffe27a" stop-opacity=".9"/><stop offset=".55" stop-color="#ffc531" stop-opacity=".35"/><stop offset="1" stop-color="#ffc531" stop-opacity="0"/></radialGradient>
+<linearGradient id="wbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a35d6"/><stop offset="1" stop-color="#4a1270"/></linearGradient>
+<linearGradient id="wgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".35" stop-color="#ffc531"/><stop offset=".7" stop-color="#e59a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
+<linearGradient id="wreel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cbe6"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#d9cbe6"/></linearGradient>
+<linearGradient id="wred" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#d0200f"/></linearGradient>
+<radialGradient id="wball" cx=".35" cy=".35"><stop offset="0" stop-color="#ff9a7a"/><stop offset=".5" stop-color="#e5372b"/><stop offset="1" stop-color="#9b1d0c"/></radialGradient>
+<radialGradient id="wcoin" cx=".35" cy=".35"><stop offset="0" stop-color="#fff1a8"/><stop offset=".6" stop-color="#ffc531"/><stop offset="1" stop-color="#d98e00"/></radialGradient>
+</defs>
+<g class="rays">${Array.from({length:12},(_,i)=>`<path d="M130 112 L${130+150*Math.cos((i*30-6)*Math.PI/180)} ${112+150*Math.sin((i*30-6)*Math.PI/180)} L${130+150*Math.cos((i*30+6)*Math.PI/180)} ${112+150*Math.sin((i*30+6)*Math.PI/180)}Z" fill="url(#wray)"/>`).join('')}</g>
+<circle cx="130" cy="118" r="110" fill="url(#wglow)"/>
+<ellipse cx="130" cy="212" rx="96" ry="9" fill="#0004"/>
+<rect x="50" y="74" width="160" height="126" rx="24" fill="url(#wbody)" stroke="url(#wgold)" stroke-width="7"/>
+<rect x="58" y="82" width="144" height="40" rx="16" fill="#fff" opacity=".08"/>
+${[90,108,126,144,162,180].map((y,i)=>`<circle class="${i%2?'b2':'b1'}" cx="50" cy="${y}" r="3.6" fill="#fff6c8"/><circle class="${i%2?'b1':'b2'}" cx="210" cy="${y}" r="3.6" fill="#fff6c8"/>`).join('')}
+${[70,88,106,124,142,160,178,196].map((x,i)=>`<circle class="${i%2?'b1':'b2'}" cx="${x-2}" cy="200" r="3.6" fill="#fff6c8"/>`).join('')}
+<rect x="66" y="98" width="128" height="66" rx="12" fill="#2a0b3d"/>
+<g font-family="Lilita One,sans-serif" font-size="36" text-anchor="middle">
+<rect x="72" y="104" width="36" height="54" rx="8" fill="url(#wreel)"/><text x="90" y="144" fill="#f0441c">1</text>
+<rect x="112" y="104" width="36" height="54" rx="8" fill="url(#wreel)"/><text x="130" y="144" fill="#f0441c">0</text>
+<rect x="152" y="104" width="36" height="54" rx="8" fill="url(#wreel)"/><text x="170" y="144" fill="#14b85f">₱</text></g>
+<path d="M66 131 H194" stroke="#ff3b3b" stroke-width="2" opacity=".55"/>
+<path d="M60 131 l7 -5 v10z M200 131 l-7 -5 v10z" fill="#ffc531"/>
+<rect x="86" y="172" width="88" height="14" rx="7" fill="#1b0628"/>
+<rect x="92" y="175" width="76" height="8" rx="4" fill="url(#wgold)"/>
+<rect x="72" y="50" width="116" height="32" rx="16" fill="url(#wred)" stroke="url(#wgold)" stroke-width="4"/>
+<text x="130" y="72" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="18" fill="#fff" letter-spacing="1.5" style="paint-order:stroke" stroke="#9b1d0c" stroke-width="3">JACKPOT</text>
+<path d="M118 50 l4 -10 l8 7 l8 -7 l4 10z" fill="url(#wgold)"/>
+<rect x="210" y="128" width="12" height="22" rx="4" fill="url(#wgold)"/>
+<path d="M216 136 L230 80" stroke="url(#wgold)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="231" cy="74" r="12" fill="url(#wball)"/><circle cx="227" cy="70" r="3.5" fill="#fff" opacity=".7"/>
+<g class="float"><circle cx="38" cy="78" r="19" fill="url(#wcoin)" stroke="#d98e00" stroke-width="3"/><text x="38" y="86" text-anchor="middle" font-size="22" fill="#b97400" font-family="Lilita One,sans-serif">₱</text></g>
+<g class="float" style="animation-delay:-1.2s"><circle cx="226" cy="30" r="14" fill="url(#wcoin)" stroke="#d98e00" stroke-width="3"/><text x="226" y="36" text-anchor="middle" font-size="16" fill="#b97400" font-family="Lilita One,sans-serif">₱</text></g>
+<g class="float" style="animation-delay:-2s"><circle cx="30" cy="168" r="11" fill="url(#wcoin)" stroke="#d98e00" stroke-width="2.5"/></g>
+${[[62,34,9],[196,58,7],[24,120,6],[238,170,8],[168,24,5]].map(([x,y,r],i)=>`<path class="tw" style="animation-delay:${-i*.35}s" d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="#fff"/>`).join('')}
+</svg></div>
  <h1>${T('₱10 a try.')} <b>${T('Win big.')}</b></h1><p>${T('Fill a round, spin the lucky number, take home real prizes and gift cards.')}</p>
  <button class="btn" data-a="consent">${T('Continue with Maya')}</button><p style="text-align:center;font-size:14px;margin:12px 0 0;opacity:.85">${T('Runs inside Maya · no new sign-up')}</p></div>`}
 
