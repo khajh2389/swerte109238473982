@@ -5,22 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swerte10 demo v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Peso";src:url(data:font/woff;base64,d09GRgABAAAAAASQAA4AAAAABVAAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAAEDAAAACAAAAAgRHZMdUdTVUIAAAQsAAAANgAAADaTzpP4T1MvMgAAApAAAABLAAAAYIhIcqtTVEFUAAAEZAAAACkAAAAqeZRrrWNtYXAAAALcAAAALQAAADQADCEEZ2FzcAAABAQAAAAIAAAACAAAABBnbHlmAAABRAAAAMMAAADKI/IA4WhlYWQAAAIwAAAANgAAADYgV+7UaGhlYQAAAnAAAAAgAAAAJAs2/l1obXR4AAACaAAAAAgAAAAIBUQAZGxvY2EAAAIoAAAABgAAAAYAZQAAbWF4cAAAAggAAAAdAAAAIAAeAaZuYW1lAAADDAAAAOMAAAHKJ6JDSnBvc3QAAAPwAAAAEwAAACD/nwAyeJxjYGEQ+f+DqZMpn0GawZTBjsGVgYFRmY2dTVlZlI1NWUnN1FRZTc3UxMxYUUxMVIRNXRHCMzY1MTM3MzM2EhcTNwbLqBqrqaspK7Gxi4oaG5mbmTNl6omYWSW7c+tJmGg5sLAJ8TL5sLAJ8f3dCmJrSwgrxakWutqLu7KwCf2b1M7JJ6UlIMhtoSzBw8HI66qlU8jMpqp3iFWES1SQTZhbRLACzAwXFWfn4dbT9gCLufFxCjIy3VcT5ORhAACdbR7iAHicY2BkYGBgYvjMwMuwkYGLAcRDABYGRgAovAHFAAAAAAAAAABlAAAAAQAAAAGzM67M/cBfDzz1AAMD6AAAAADcoZjgAAAAAN2gX7T+B/30CPcENgAAAAYAAgAAAAAAAAKsAFACmAAUeJxjYGRgYDH7+4WBgcP4H/sPY47vDIwMqIAJAIteBZp4nGNgYdrHrMDAysDA1MUUwcDA4A2hGeMYjBhFGDABE4zh6h3ixnBAYaPCRhazv18YGFikmHgYGBgYQXKMZ5iiGBgYFBh4AOS5CuUAeJwlydENABAQwNDH3QgGMJJVTWQUgp82TVERaEJ5Th0pb/e59+ca7ztehwctAAAAeJyF0M1KAmEYhuFrUgMhWrR0NbSqRY66KNJVhm3aREitzQa1rE9GhTwVj6Uj6KiCaQrDoN0Nz9/Li6pMSVSuYk3BkUPrgnfsey+45NRHweUNT0Ut+s7uiqPaF0fsRe2CKw6iK5eCmZXMxMjYQqyloelcrG8sFesamApCrsZuZIInqWGeuLC0MBZk5mJHedPCzFxbIjEyyR1LD+qGgheJnmd9KzOpZGOl5Xhrs+fNQmagK5h6dCs1sjQ1kGmqO9PQ0NFzre9K51fnyR8dd9L85ongVbzR8l/yXvrzsy31E7dOQRcAeJxjYGYAg/9zGIwYsAAAKoMB0QAAAQAB//8ADwABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAAAEAAAAKADIANAAEREZMVAAaZGV2MgAkZGV2YQAkbGF0bgAkAAQAAAAA//8AAAAAAAAAAAAAAAB4nGNgZGBk4GBgZGBgEAGTMgxM5ekZJSAmAxNYhIGRlVmBgQEAK2MCJgAAAA==) format("woff");font-weight:100 900;unicode-range:U+20B1}
 :root{color-scheme:light;
 --o1:#ff9a1f;--o2:#f0441c;--o3:#b52a10;--gold:#ffc531;--gold2:#d98e00;--cream:#fff4e0;--card:#fffdf7;--ink:#3b2412;--sub:#8a6a50;--line:#f0dcc0;
 --green:#14b85f;--green2:#07803d;--red:#e5372b;--night:#2a0f3d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(circle at 30% 20%,#4a240f,#1b0c04 70%);color:var(--ink);font:16px/1.45 "Peso","Baloo 2","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:radial-gradient(circle at 30% 20%,#4a240f,#1b0c04 70%);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input{font:inherit;font-size:16px}
-.num,.disp{font-family:"Peso","Lilita One","Baloo 2",sans-serif;font-weight:400;letter-spacing:.3px}
+.num,.disp{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.5px}
 .stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:0 16px}
 .guide{max-width:340px;color:#fff3df;display:none}
-.guide h1{font-family:"Peso","Lilita One",sans-serif;font-weight:400;font-size:44px;line-height:1.05;margin:0 0 12px;color:var(--gold)}
+.guide h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:40px;line-height:1.05;margin:0 0 12px;color:var(--gold)}
 .guide p{margin:0 0 18px;opacity:.85}
 .guide ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .guide li button{width:100%;text-align:left;padding:10px 14px;border-radius:14px;background:rgba(255,197,49,.12);color:#fff3df;font-weight:700;border:1px solid rgba(255,197,49,.25)}
@@ -31,7 +30,7 @@ input{font:inherit;font-size:16px}
 .scr{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
 .top{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:3;box-shadow:0 3px 0 var(--o3)}
 .top .ttl{font-weight:800;font-size:19px;flex:1;text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.logo{font-family:"Peso","Lilita One",sans-serif;font-size:26px;flex:1;text-shadow:0 2px 0 var(--o3)}.logo b{color:var(--gold);font-weight:400}
+.logo{font-weight:800;font-size:22px;flex:1;text-shadow:0 2px 0 var(--o3)}.logo b{color:var(--gold)}
 .chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 10px 4px 6px;font-size:14px;font-weight:800;white-space:nowrap}
 .chip svg{width:20px;height:20px}
 .back{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18);color:#fff;flex:none}
@@ -58,7 +57,7 @@ input{font:inherit;font-size:16px}
 .jack{position:relative;overflow:hidden;width:100%;text-align:left;border-radius:26px;padding:16px;background:radial-gradient(circle at 80% 30%,#7d2cb3,#3a1055 70%);color:#fff;display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center;box-shadow:0 6px 0 #22072f;border:3px solid var(--gold)}
 .jack::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-100%);animation:shine 3.2s infinite}
 @keyframes shine{60%,100%{transform:translateX(100%)}}
-.jack h2{font-family:"Peso","Lilita One",sans-serif;font-weight:400;font-size:28px;line-height:1.05;margin:6px 0 2px;color:var(--gold);text-shadow:0 2px 0 #000a}
+.jack h2{font-weight:800;font-size:24px;line-height:1.05;margin:6px 0 2px;color:var(--gold);text-shadow:0 2px 0 #000a}
 .jack p{margin:0 0 10px;font-size:14px;opacity:.9}
 .tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;letter-spacing:.5px}
 .tag.gold{background:var(--gold);color:var(--ink)}
@@ -115,7 +114,7 @@ input{font:inherit;font-size:16px}
 .sect{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 8px;font-weight:800}
 .qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .qgrid button{display:grid;justify-items:center;padding:8px 0 6px;border-radius:14px;background:var(--cream);border:2px solid var(--line);line-height:1.05}
-.qgrid b{font-size:24px;font-weight:400}
+.qgrid b{font-size:22px}
 .qgrid small{font-size:11px;color:var(--sub);font-weight:700}
 .qgrid button.on{background:var(--ink);border-color:var(--ink);color:var(--gold)}
 .qgrid button.on small{color:#ffe9c2}
@@ -138,7 +137,7 @@ input{font:inherit;font-size:16px}
 .rcpt{margin:14px 0 16px;padding-top:10px;border-top:2px dashed var(--line);font-size:14px;color:var(--sub)}
 .rcpt div{display:flex;justify-content:space-between;padding:1px 0}
 .rcpt .sum{color:var(--ink);font-weight:800;align-items:center;margin-top:4px}
-.rcpt .sum .num{font-size:28px;font-weight:400}
+.rcpt .sum .num{font-size:28px}
 /* maya pay */
 .dim.mp .sheet{background:linear-gradient(165deg,#13c46b,#06914a);color:#fff;padding-top:10px}
 .dim.mp .grab{background:rgba(255,255,255,.4)}
@@ -159,8 +158,8 @@ input{font:inherit;font-size:16px}
 /* welcome */
 .welcome{min-height:100%;background:radial-gradient(circle at 50% 30%,#ff9a1f,#e8361d 60%,#9b1d0c);color:#fff;display:flex;flex-direction:column;padding:22px 20px 22px}
 .welcome .big{flex:1;display:grid;place-items:center}
-.welcome h1{font-family:"Peso","Lilita One",sans-serif;font-weight:400;font-size:46px;line-height:1;margin:0 0 10px;text-shadow:0 3px 0 #0004}
-.welcome h1 b{color:var(--gold);font-weight:400}
+.welcome h1{font-weight:800;font-size:40px;line-height:1;margin:0 0 10px;text-shadow:0 3px 0 #0004}
+.welcome h1 b{color:var(--gold)}
 .welcome p{margin:0 0 20px;font-size:17px;opacity:.95}
 .checks{display:grid;gap:10px;margin:14px 0}
 .checks div{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--cream);font-weight:700}
@@ -187,10 +186,10 @@ input{font:inherit;font-size:16px}
 .machine::before{content:"";position:absolute;inset:6px;border-radius:20px;background:radial-gradient(circle,#fff6 2px,transparent 3px) 0 0/16px 16px;pointer-events:none;opacity:.55}
 .machine .lbl{font-size:14px;font-weight:800;position:relative}
 .reels{display:flex;justify-content:center;gap:4px;margin:10px 0 6px;position:relative}
-.reels span{width:34px;height:52px;border-radius:9px;background:linear-gradient(180deg,#fff,#f3e6cf 50%,#fff);color:var(--ink);display:grid;place-items:center;font-family:"Peso","Lilita One",sans-serif;font-size:32px;box-shadow:inset 0 3px 6px rgba(0,0,0,.25)}
+.reels span{width:34px;height:52px;border-radius:9px;background:linear-gradient(180deg,#fff,#f3e6cf 50%,#fff);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:30px;box-shadow:inset 0 3px 6px rgba(0,0,0,.25)}
 .verified{display:inline-flex;gap:6px;align-items:center;background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px;margin-top:6px;position:relative}
 .youwon{background:var(--gold);color:var(--ink);border-radius:24px;padding:16px;text-align:center;box-shadow:0 6px 0 var(--gold2);position:relative}
-.youwon h3{margin:0;font-family:"Peso","Lilita One",sans-serif;font-weight:400;font-size:38px;line-height:1;color:var(--o2);text-shadow:0 2px 0 #fff}
+.youwon h3{margin:0;font-weight:800;font-size:34px;line-height:1;color:var(--o2);text-shadow:0 2px 0 #fff}
 .lost{background:rgba(255,255,255,.1);border-radius:20px;padding:14px;text-align:center}
 .cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards;pointer-events:none;z-index:5}
 @keyframes fall{to{transform:translateY(900px) rotate(720deg)}}
@@ -204,7 +203,7 @@ input{font:inherit;font-size:16px}
 .menu button:last-child{border-bottom:0}
 .menu button span{color:var(--sub);font-weight:600;font-size:14px}
 .prof{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;border-radius:24px;padding:16px;box-shadow:0 5px 0 var(--o3)}
-.av{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-family:"Peso","Lilita One",sans-serif;font-size:28px;border:3px solid #fff}
+.av{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:26px;border:3px solid #fff}
 .badge{display:inline-block;background:#fff;color:var(--green2);border-radius:999px;padding:0 10px;font-size:12px;font-weight:800}
 .mlink{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:20px;background:linear-gradient(165deg,#13c46b,#06914a);color:#fff}
 .mlink div{flex:1}.mlink b{display:block}.mlink .num{font-size:24px}
@@ -303,7 +302,7 @@ const ZH={
 'Demo build for internal review. Sample data, no real money, Maya payment simulated.':'内部评审用演示版。示例数据，无真实资金，Maya 支付为模拟。','Back':'返回','Fewer':'减少','More':'增加','Number of entries':'号码数量','Pick your entries':'选择号码数','entry':'码','Up to {n} more this round':'本期还可买 {n} 码','Max':'最多','Or set exactly':'或自定义数量','Your chance this round':'本期中奖概率','{a} of {t} entries would be yours':'共 {t} 码中你将持有 {a} 码','Use my free entries':'使用我的免费码','Free entries':'免费码','To pay':'应付','Continue to Maya · {x}':'去 Maya 支付 · {x}','worth {v}':'价值 {v}','SMS code':'短信发码','Official warranty':'官方保修'};
 const T=(s,o={})=>((S&&S.lang==='zh'&&ZH[s])||s).replace(/\{(\w+)\}/g,(m,k)=>o[k]??m);
 
-const gc=(c1,c2,label,sub)=>`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="40" ry="5" fill="#0002"/><g transform="rotate(-8 60 50)"><rect x="14" y="22" width="92" height="58" rx="8" fill="${c2}"/><rect x="14" y="22" width="92" height="58" rx="8" fill="url(#gg${label.length})"/><rect x="14" y="62" width="92" height="7" fill="#0002"/><text x="22" y="44" font-size="13" font-weight="800" fill="#fff" font-family="Peso,Baloo 2,sans-serif">${label}</text><text x="22" y="57" font-size="8" font-weight="700" fill="#fffc" font-family="Peso,Baloo 2,sans-serif">GIFT CARD</text><text x="98" y="78" font-size="13" font-weight="800" fill="#fff" text-anchor="end" font-family="Peso,Lilita One,sans-serif">${sub}</text><circle cx="92" cy="36" r="7" fill="#ffc531"/></g><defs><linearGradient id="gg${label.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></linearGradient></defs></svg>`;
+const gc=(c1,c2,label,sub)=>`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="90" rx="40" ry="5" fill="#0002"/><g transform="rotate(-8 60 50)"><rect x="14" y="22" width="92" height="58" rx="8" fill="${c2}"/><rect x="14" y="22" width="92" height="58" rx="8" fill="url(#gg${label.length})"/><rect x="14" y="62" width="92" height="7" fill="#0002"/><text x="22" y="44" font-size="13" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif">${label}</text><text x="22" y="57" font-size="8" font-weight="700" fill="#fffc" font-family="Plus Jakarta Sans,sans-serif">GIFT CARD</text><text x="98" y="78" font-size="13" font-weight="800" fill="#fff" text-anchor="end" font-family="Plus Jakarta Sans,sans-serif">${sub}</text><circle cx="92" cy="36" r="7" fill="#ffc531"/></g><defs><linearGradient id="gg${label.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></linearGradient></defs></svg>`;
 const ART={
 ride:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="48" ry="5" fill="#0002"/><circle cx="28" cy="72" r="14" fill="#2b1a10"/><circle cx="28" cy="72" r="6" fill="#d9cdbb"/><circle cx="92" cy="72" r="14" fill="#2b1a10"/><circle cx="92" cy="72" r="6" fill="#d9cdbb"/><path d="M22 66 Q30 44 52 46 L76 46 Q86 40 90 30 L98 30 L94 50 Q100 60 92 66 Z" fill="#e5372b"/><path d="M52 46 L76 46 Q78 56 70 62 L40 62 Q38 52 52 46Z" fill="#b22b1f"/><rect x="40" y="38" width="28" height="8" rx="4" fill="#2b1a10"/><path d="M90 30 L84 14 L90 12 L98 28Z" fill="#2b1a10"/><rect x="80" y="10" width="16" height="5" rx="2" fill="#2b1a10"/><circle cx="99" cy="44" r="4" fill="#ffc531"/></svg>`,
 phone:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="30" ry="4" fill="#0002"/><rect x="36" y="6" width="48" height="84" rx="10" fill="#2b1a10"/><rect x="40" y="11" width="40" height="74" rx="7" fill="url(#g1)"/><rect x="53" y="14" width="14" height="4" rx="2" fill="#000"/><text x="60" y="34" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">9:41</text><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset=".5" stop-color="#e83e8c"/><stop offset="1" stop-color="#6c1d9a"/></linearGradient></defs></svg>`,
@@ -451,7 +450,7 @@ function vWelcome(){
 ${[90,108,126,144,162,180].map((y,i)=>`<circle class="${i%2?'b2':'b1'}" cx="50" cy="${y}" r="3.6" fill="#fff6c8"/><circle class="${i%2?'b1':'b2'}" cx="210" cy="${y}" r="3.6" fill="#fff6c8"/>`).join('')}
 ${[70,88,106,124,142,160,178,196].map((x,i)=>`<circle class="${i%2?'b1':'b2'}" cx="${x-2}" cy="200" r="3.6" fill="#fff6c8"/>`).join('')}
 <rect x="66" y="98" width="128" height="66" rx="12" fill="#2a0b3d"/>
-<g font-family="Peso,Lilita One,sans-serif" font-size="36" text-anchor="middle">
+<g font-weight="800" font-family="Plus Jakarta Sans,sans-serif" font-size="36" text-anchor="middle">
 <rect x="72" y="104" width="36" height="54" rx="8" fill="url(#wreel)"/><text x="90" y="144" fill="#f0441c">1</text>
 <rect x="112" y="104" width="36" height="54" rx="8" fill="url(#wreel)"/><text x="130" y="144" fill="#f0441c">0</text>
 <rect x="152" y="104" width="36" height="54" rx="8" fill="url(#wreel)"/><text x="170" y="144" fill="#14b85f">₱</text></g>
@@ -460,13 +459,13 @@ ${[70,88,106,124,142,160,178,196].map((x,i)=>`<circle class="${i%2?'b1':'b2'}" c
 <rect x="86" y="172" width="88" height="14" rx="7" fill="#1b0628"/>
 <rect x="92" y="175" width="76" height="8" rx="4" fill="url(#wgold)"/>
 <rect x="72" y="50" width="116" height="32" rx="16" fill="url(#wred)" stroke="url(#wgold)" stroke-width="4"/>
-<text x="130" y="72" text-anchor="middle" font-family="Peso,Lilita One,sans-serif" font-size="18" fill="#fff" letter-spacing="1.5" style="paint-order:stroke" stroke="#9b1d0c" stroke-width="3">JACKPOT</text>
+<text x="130" y="72" text-anchor="middle" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" font-size="18" fill="#fff" letter-spacing="1.5" style="paint-order:stroke" stroke="#9b1d0c" stroke-width="3">JACKPOT</text>
 <path d="M118 50 l4 -10 l8 7 l8 -7 l4 10z" fill="url(#wgold)"/>
 <rect x="210" y="128" width="12" height="22" rx="4" fill="url(#wgold)"/>
 <path d="M216 136 L230 80" stroke="url(#wgold)" stroke-width="7" stroke-linecap="round"/>
 <circle cx="231" cy="74" r="12" fill="url(#wball)"/><circle cx="227" cy="70" r="3.5" fill="#fff" opacity=".7"/>
-<g class="float"><circle cx="38" cy="78" r="19" fill="url(#wcoin)" stroke="#d98e00" stroke-width="3"/><text x="38" y="86" text-anchor="middle" font-size="22" fill="#b97400" font-family="Peso,Lilita One,sans-serif">₱</text></g>
-<g class="float" style="animation-delay:-1.2s"><circle cx="226" cy="30" r="14" fill="url(#wcoin)" stroke="#d98e00" stroke-width="3"/><text x="226" y="36" text-anchor="middle" font-size="16" fill="#b97400" font-family="Peso,Lilita One,sans-serif">₱</text></g>
+<g class="float"><circle cx="38" cy="78" r="19" fill="url(#wcoin)" stroke="#d98e00" stroke-width="3"/><text x="38" y="86" text-anchor="middle" font-size="22" fill="#b97400" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">₱</text></g>
+<g class="float" style="animation-delay:-1.2s"><circle cx="226" cy="30" r="14" fill="url(#wcoin)" stroke="#d98e00" stroke-width="3"/><text x="226" y="36" text-anchor="middle" font-size="16" fill="#b97400" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">₱</text></g>
 <g class="float" style="animation-delay:-2s"><circle cx="30" cy="168" r="11" fill="url(#wcoin)" stroke="#d98e00" stroke-width="2.5"/></g>
 ${[[62,34,9],[196,58,7],[24,120,6],[238,170,8],[168,24,5]].map(([x,y,r],i)=>`<path class="tw" style="animation-delay:${-i*.35}s" d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="#fff"/>`).join('')}
 </svg></div>
