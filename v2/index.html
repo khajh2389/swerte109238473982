@@ -288,7 +288,7 @@ const ZH={
 'How many entries?':'买几个号码？','entries · Max {n} per player this round':'码 · 本期每人最多 {n} 码','Total':'合计','Pay with Maya · {x}':'用 Maya 支付 · {x}','Use {q} free entries instead':'改用 {q} 个免费码','Using {q} free entries':'使用 {q} 个免费码','Use free entries':'使用免费码',
 '{x} per entry · Round #{r} draws when sold out':'每码 {x} · 第 {r} 期，卖满即开奖','brand new · official warranty · worth {v}':'全新 · 官方保修 · 价值 {v}','digital code · sent by SMS · worth {v}':'电子码 · 短信发送 · 价值 {v}','Full details ›':'查看详情 ›',
 'You have reached the max entries for this round.':'你已达到本期参与上限。','Get {q} free':'免费领取 {q} 码',
-'Lucky Draw · Mini App':'Lucky Draw · 小程序','{q} entries · {name}':'{q} 码 · {name}','Balance {x}':'余额 {x}','Pay {x}':'支付 {x}','One tap, no redirects':'一键支付，无需跳转','SIMULATED':'模拟','Cancel':'取消','Payment successful':'支付成功','Not enough Maya balance.':'Maya 余额不足。',
+'Swerte10 · Mini App':'Swerte10 · 小程序','{q} entries · {name}':'{q} 码 · {name}','Balance {x}':'余额 {x}','Pay {x}':'支付 {x}','One tap, no redirects':'一键支付，无需跳转','SIMULATED':'模拟','Cancel':'取消','Payment successful':'支付成功','Not enough Maya balance.':'Maya 余额不足。',
 'Welcome gift':'新人礼包','3 free entries':'3 个免费码','Maya payment':'Maya 支付','Round #{r} · {q} entries':'第 {r} 期 · {q} 码','Free entries used':'使用免费码','Friend helped':'好友助力','+1 free entry':'+1 个免费码','Prize cash-out':'奖品变现','To Maya Wallet':'至 Maya 钱包',
 'Welcome! 3 free entries added.':'欢迎！已赠送 3 个免费码。',"You're in! Codes {c}":'参与成功！号码 {c}','Other players are joining…':'其他玩家正在参与…','Link copied':'链接已复制','Copy not available here':'此处无法复制','A friend joined! +1 free entry':'好友已助力！+1 个免费码',
 "Before sales start, we lock a secret code and show its fingerprint. It can't be changed later.":'开售前，我们先锁定开奖密码并公布其指纹，之后无法更改。',
@@ -488,8 +488,8 @@ function sheets(){
   <div class="rcpt"><div><span>${q} × ₱10</span><span>${peso(q*PRICE)}</span></div>${fq?`<div><span>${T('Free entries')} × ${fq}</span><span>−${peso(fq*PRICE)}</span></div>`:''}<div class="sum"><span>${T('To pay')}</span><b class="num">${peso(cost)}</b></div></div>
   ${cost>0?`<button class="btn orange" data-a="toMaya">${T('Continue to Maya · {x}',{x:peso(cost)})}</button>`:`<button class="btn gold" data-a="buyFree">${T('Get {q} free',{q:fq})}</button>`}`}`}
  if(s==='maya'){cls='mp';const m=S.mp;const p=per(m.pid);
-  if(m.st==='done')h=`<div class="mhd"><span class="mw">Maya</span><span>${T('Lucky Draw · Mini App')}</span></div><div class="mdone">${IC.check}</div><div class="msub" style="font-size:20px">${T('Payment successful')}</div><div class="mamt num" style="font-size:40px;margin-top:6px">${peso2(m.amt)}</div><div style="height:24px"></div>`;
-  else h=`<div class="mhd"><span class="mw">Maya</span><span>${T('Lucky Draw · Mini App')} <span class="sim">${T('SIMULATED')}</span></span></div><div class="mamt num">${peso2(m.amt)}</div><div class="msub">${T('{q} entries · {name}',{q:m.q,name:nm(p)})}</div>
+  if(m.st==='done')h=`<div class="mhd"><span class="mw">Maya</span><span>${T('Swerte10 · Mini App')}</span></div><div class="mdone">${IC.check}</div><div class="msub" style="font-size:20px">${T('Payment successful')}</div><div class="mamt num" style="font-size:40px;margin-top:6px">${peso2(m.amt)}</div><div style="height:24px"></div>`;
+  else h=`<div class="mhd"><span class="mw">Maya</span><span>${T('Swerte10 · Mini App')} <span class="sim">${T('SIMULATED')}</span></span></div><div class="mamt num">${peso2(m.amt)}</div><div class="msub">${T('{q} entries · {name}',{q:m.q,name:nm(p)})}</div>
   <div class="mcard"><div><b>${T('Maya Wallet')}</b><span>${T('Balance {x}',{x:peso2(S.maya)})}</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>
   ${S.maya<m.amt?`<p style="text-align:center;font-weight:800">${T('Not enough Maya balance.')}</p>`:`<button class="mpay" data-a="mayaPay" ${m.st==='busy'?'disabled':''}>${m.st==='busy'?'<span class="mspin"></span>':T('Pay {x}',{x:peso2(m.amt)})}</button>`}
   <div class="mfoot">🔒 ${T('One tap, no redirects')}</div><button class="mcancel" data-a="close">${T('Cancel')}</button>`}
@@ -535,7 +535,7 @@ async function runDraw(p){
  if(p.winner==='you')S.wins.push(winOf(p));
  S.dr.stage=3;render();if(p.winner==='you')confetti();
 }
-const demoP=()=>S.periods.find(p=>p.k==='g711');
+const demoP=()=>{const g=S.periods.find(p=>p.k==='g711');return maxQ(g)>0?g:(S.periods.find(p=>maxQ(p)>0)||g)};
 function enter(p,q,free){const s=p.sold+1;p.ent.push({s,e:p.sold+q,u:'you'});p.sold+=q;return code(s)+(q>1?'–'+code(s+q-1):'')}
 function finishBuy(p,pq,fq){const codes=enter(p,pq,false);S.sh=null;S.mp=null;render();toast(T("You're in! Codes {c}",{c:codes}));if(p.sold>=p.total)setTimeout(()=>runDraw(p),600)}
 
@@ -556,7 +556,7 @@ async function act(a,el,ev){
  else if(a==='qs'){S.qty=+d.v;render()}
  else if(a==='tfree'){S.useFree=!S.useFree;render()}
  else if(a==='buyFree'){const p=per(S.pid);const q=Math.min(S.qty,maxQ(p),S.free);if(q<1)return;S.free-=q;S.txns.push({k:'free',r:p.round,q,a:0});finishBuy(p,q,q)}
- else if(a==='toMaya'){const p=per(S.pid);const pq=Math.min(S.qty,maxQ(p));const fq=S.useFree?Math.min(S.free,pq):0;S.mp={pid:p.id,q:pq,fq,amt:(pq-fq)*PRICE,st:'ready'};S.sh='maya';render()}
+ else if(a==='toMaya'){const p=per(S.pid);const pq=Math.min(S.qty,maxQ(p));if(pq<1)return;const fq=S.useFree?Math.min(S.free,pq):0;S.mp={pid:p.id,q:pq,fq,amt:(pq-fq)*PRICE,st:'ready'};S.sh='maya';render()}
  else if(a==='mayaPay'){const m=S.mp;if(!m||m.st!=='ready')return;m.st='busy';render();await wait(900);const p=per(m.pid);S.maya=Math.round((S.maya-m.amt)*100)/100;if(m.fq){S.free-=m.fq;S.txns.push({k:'free',r:p.round,q:m.fq,a:0})}S.txns.push({k:'pay',r:p.round,q:m.q-m.fq,a:-m.amt});m.st='done';render();await wait(900);finishBuy(p,m.q,m.fq)}
  else if(a==='sim'){const p=per(S.pid);toast(T('Other players are joining…'));fill(p,p.total);render();setTimeout(()=>runDraw(p),700)}
  else if(a==='how'){S.sh='how';render()}
