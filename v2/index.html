@@ -111,33 +111,33 @@ input{font:inherit;font-size:16px}
 .tround{font-size:12px;font-weight:800;color:var(--o2);letter-spacing:.4px;text-transform:uppercase}
 .pills{display:flex;flex-wrap:wrap;gap:4px}
 .pills span{font-size:12px;font-weight:700;background:#fff;border-radius:8px;padding:0 7px;color:var(--sub)}
-.sect{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 8px;font-weight:800}
+.sect{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 8px;font-weight:800}
 .qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.qgrid button{display:grid;justify-items:center;padding:8px 0 6px;border-radius:14px;background:var(--cream);border:2px solid var(--line);line-height:1.05}
+.qgrid button{display:grid;justify-items:center;padding:6px 0 4px;border-radius:14px;background:var(--cream);border:2px solid var(--line);line-height:1.05}
 .qgrid b{font-size:22px}
 .qgrid small{font-size:11px;color:var(--sub);font-weight:700}
 .qgrid button.on{background:var(--ink);border-color:var(--ink);color:var(--gold)}
 .qgrid button.on small{color:#ffe9c2}
-.cust{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;color:var(--sub);font-size:14px}
+.cust{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700;color:var(--sub);font-size:14px}
 .pill{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:#fff}
-.pill button{width:40px;height:40px;font-size:22px;font-weight:800;color:var(--o2)}
+.pill button{width:38px;height:36px;font-size:22px;font-weight:800;color:var(--o2)}
 .pill button[disabled]{color:#d8c6a8}
 .pill output{min-width:40px;text-align:center;font-size:20px;color:var(--ink)}
-.odds{margin-top:14px;padding:12px 14px;border-radius:16px;background:radial-gradient(circle at 90% 0,#7d2cb3,#3a1055 70%);color:#fff}
+.odds{margin-top:10px;padding:10px 14px;border-radius:16px;background:radial-gradient(circle at 90% 0,#7d2cb3,#3a1055 70%);color:#fff}
 .odds .num{font-size:22px;color:var(--gold)}
 .odds .small{color:#fffc;font-size:12px}
 .obar{height:8px;border-radius:9px;background:rgba(255,255,255,.18);margin:6px 0 4px;overflow:hidden}
 .obar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffe27a);border-radius:9px}
-.sw{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--cream);text-align:left;font-weight:800}
+.sw{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:8px 12px;border-radius:16px;background:var(--cream);text-align:left;font-weight:800}
 .sw svg{width:28px;height:28px;flex:none}
 .sw span{flex:1}.sw small{display:block;font-size:12px;color:var(--sub);font-weight:600}
 .sw i{width:46px;height:28px;border-radius:99px;background:#e3d2b4;position:relative;flex:none;transition:background .15s}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
 .sw.on i{background:var(--green)}.sw.on i::after{left:21px}
-.rcpt{margin:14px 0 16px;padding-top:10px;border-top:2px dashed var(--line);font-size:14px;color:var(--sub)}
+.rcpt{margin:10px 0 12px;padding-top:8px;border-top:2px dashed var(--line);font-size:14px;color:var(--sub)}
 .rcpt div{display:flex;justify-content:space-between;padding:1px 0}
 .rcpt .sum{color:var(--ink);font-weight:800;align-items:center;margin-top:4px}
-.rcpt .sum .num{font-size:28px}
+.rcpt .sum .num{font-size:26px}
 /* maya pay */
 .dim.mp .sheet{background:linear-gradient(165deg,#13c46b,#06914a);color:#fff;padding-top:10px}
 .dim.mp .grab{background:rgba(255,255,255,.4)}
@@ -479,9 +479,8 @@ function sheets(){
  if(s==='join'){const p=per(S.pid);const mx=maxQ(p);const q=Math.min(Math.max(S.qty,1),Math.max(mx,1));const usef=S.useFree&&S.free>0;const fq=usef?Math.min(S.free,q):0;const cost=(q-fq)*PRICE;
   const mineNow=mineN(p);const ch=((mineNow+q)/p.total*100);
   const tiles=[1,5,10,20].filter(v=>v<mx).concat([mx]);
-  h=`<div class="tkt">${art(p.k)}<div><div class="tround">${T('Round #{r}',{r:p.round})}</div><h3>${nm(p)}</h3><div class="pills"><span>${T('₱10 / entry')}</span><span>${T('worth {v}',{v:peso(p.val)})}</span><span>${p.gift?T('SMS code'):T('Official warranty')}</span></div></div></div>
-  ${mx<1?`<p class="small" style="margin:16px 0">${T('You have reached the max entries for this round.')}</p>`:`
-  <div class="sect"><span>${T('Pick your entries')}</span><span class="small">${T('Up to {n} more this round',{n:mx})}</span></div>
+  h=`  ${mx<1?`<p class="small" style="margin:16px 0">${T('You have reached the max entries for this round.')}</p>`:`
+  <div class="sect" style="margin-top:0"><span>${T('Pick your entries')}</span><span class="small">${T('Up to {n} more this round',{n:mx})}</span></div>
   <div class="qgrid">${tiles.map(v=>`<button class="${q===v?'on':''}" data-a="qs" data-v="${v}"><b class="num">${v}</b><small>${v===mx&&v>1?T('Max'):v===1?T('entry'):T('entries')}</small></button>`).join('')}</div>
   <div class="cust"><span>${T('Or set exactly')}</span><div class="pill"><button data-a="q" data-d="-1" aria-label="${T('Fewer')}" ${q<=1?'disabled':''}>−</button><output class="num">${q}</output><button data-a="q" data-d="1" aria-label="${T('More')}" ${q>=mx?'disabled':''}>+</button></div></div>
   <div class="odds"><div class="sect" style="margin:0"><span>${T('Your chance this round')}</span><b class="num">${ch<0.1?'<0.1':ch.toFixed(1)}%</b></div><div class="obar"><i style="width:${Math.max(2,Math.min(100,ch))}%"></i></div><div class="small">${T('{a} of {t} entries would be yours',{a:mineNow+q,t:p.total.toLocaleString()})}</div></div>
