@@ -156,13 +156,13 @@ function statics(){
   $('r2t').textContent=t('只留数字，从左往右对号','Keep the numbers, read left to right');
   $('r2').innerHTML=t('不可能是票号第一位的数字，<strong>跳过</strong>；凑够位数却没有这张票，这一组<strong>作废</strong>。读到的第一张真实存在的票就<strong>中奖</strong>。','A number that cannot start a ticket is <strong>skipped</strong>. If a full group of digits is not a real ticket, it is <strong>crossed out</strong>. The first real ticket you reach <strong>wins</strong>.');
   $('r3t').textContent=t('读不出，就顺延','No ticket? Roll over');
-  $('r3').textContent=t('整串读完还没有，就改用下一个还没被其他期次用过的轮次（约 3 秒后），直接用它的 randomness 再读。末尾凑不满一组的数字丢掉。','If the whole string has no ticket, use the next drand round not used by another round (about 3 seconds later) and read its randomness the same way. Leftover digits at the end that don\u2019t fill a group are dropped.');
+  $('r3').textContent=t('整串读完还没有，就改用下一个还没被其他期次用过的轮次（约 3 秒后），直接用它的随机数 (randomness) 再读。末尾凑不满一组的数字丢掉。','If the whole string has no ticket, use the next drand round not used by another round (about 3 seconds later) and read its randomness the same way. Leftover digits at the end that don\u2019t fill a group are dropped.');
   $('asklab').textContent=t('这一期一共多少份？','How many entries in this round?');
   $('next').textContent=t('换一个卖满时间','Try another sell-out time');
   $('miss').textContent=t('看一次读不出的','Show a rollover');
   $('s1t').textContent=t('卖满那一刻：冻结名单，锁定轮次','At sell-out: freeze the list, lock the drand round');
   $('s1').textContent=t('卖满时立即在开奖页和直播里公示两件事：参与名单的指纹，以及本期要用的 drand 轮次。之后才等这一轮出现。','The moment a round sells out, we post two things on the draw page and the live stream: the entry list fingerprint and the drand round this round will use. Only then do we wait for that round.');
-  $('s2t').textContent=t('开奖码：drand 这一轮的 randomness','Draw code: this drand round\u2019s randomness');
+  $('s2t').textContent=t('开奖码：drand 这一轮的随机数 (randomness)','Draw code: this drand round\u2019s randomness');
   $('s3t').textContent=t('去掉字母，只留数字','Drop the letters, keep the numbers');
   $('s4t').textContent=t('从左到右，对票号','Read left to right, match a ticket');
   $('wlab').textContent=t('中奖票号','Winning ticket');
@@ -185,7 +185,7 @@ function render(){
   const fpv=sha256(`S10-DEMO-${N}-${start}|entries:${N}`);
   $('fp').innerHTML=`${t('名单指纹（卖满时公示）','Entry list fingerprint (posted at sell-out)')}<div class="mono">${fpv}</div>`;
   const first=m.rows[0];
-  $('src').innerHTML=t(`直接用 drand 第 <span class="mono">${nf(R)}</span> 轮的 randomness，不做任何计算，谁都能去官网查到同一串：`,`We use the randomness of drand round <span class="mono">${nf(R)}</span> as is, with no calculation. Anyone can look up the same string: `)+`<a href="${url(R)}" target="_blank" rel="noopener">${t('去 drand 官网核对 ↗','Check on drand ↗')}</a>`;
+  $('src').innerHTML=t(`直接用 drand 第 <span class="mono">${nf(R)}</span> 轮的随机数 (randomness)，不做任何计算，谁都能去官网查到同一串：`,`We use the randomness of drand round <span class="mono">${nf(R)}</span> as is, with no calculation. Anyone can look up the same string: `)+`<a href="${url(R)}" target="_blank" rel="noopener">${t('去 drand 官网核对 ↗','Check on drand ↗')}</a>`;
   $('hash').innerHTML=[...first.h].map(c=>cell(c,c>='0'&&c<='9'?'d':'l')).join('');
   $('digits').innerHTML=[...first.d].map(c=>cell(c,'d')).join('');
   $('rule').innerHTML=t(`票号是 ${pad(0,k)}–${max}，所以<strong>第一位${firstTxt(L)}</strong>${k>1?'，再往后数够 '+k+' 位':''}。`,`Tickets are ${pad(0,k)}–${max}, so <strong>the first digit ${firstTxt(L)}</strong>${k>1?', then count '+k+' digits in total':''}.`);
@@ -195,12 +195,12 @@ function render(){
     const out=ev.map(([kind,v])=>kind==='skip'?group([...v].map(c=>cell(c,'x')).join(''),v.length>1?t('跳过 '+v.length+' 个','skip '+v.length):t('跳过','skip')):kind==='ok'?group([...v].map(c=>cell(c,'w')).join(''),t('有这张票，中奖','real ticket, wins'),'win'):group([...v].map(c=>cell(c,'v')).join(''),t('没有 '+v+' 这张票，作废','no ticket '+v+', crossed out'),'bad'));
     if(row.tail)out.push(group([...row.tail].map(c=>cell(c,'x')).join(''),t('凑不满一组，丢掉','incomplete group, dropped')));
     if(row.rest)out.push(group([...row.rest].map(c=>cell(c,'r')).join(''),t('后面的不用看','rest not needed')));
-    return (m.rows.length>1?`<div class="rowlab">${t('drand 第 '+nf(row.round)+' 轮','drand round '+nf(row.round))}${r?t('（顺延：直接用它的 randomness，去掉字母后：'+row.d+'）',' (rollover: its randomness, numbers only: '+row.d+')'):t('（读完没有中奖票）',' (no ticket found)')} · <a href="${url(row.round)}" target="_blank" rel="noopener">${t('核对 ↗','Check ↗')}</a></div>`:'')+`<div class="strip tr">${out.join('')}</div>`}).join('');
+    return (m.rows.length>1?`<div class="rowlab">${t('drand 第 '+nf(row.round)+' 轮','drand round '+nf(row.round))}${r?t('（顺延：直接用它的随机数 (randomness)，去掉字母后：'+row.d+'）',' (rollover: its randomness, numbers only: '+row.d+')'):t('（读完没有中奖票）',' (no ticket found)')} · <a href="${url(row.round)}" target="_blank" rel="noopener">${t('核对 ↗','Check ↗')}</a></div>`:'')+`<div class="strip tr">${out.join('')}</div>`}).join('');
   const voids=m.rows.reduce((s,row)=>s+row.ev.filter(e=>e[0]==='void').length,0),skips=m.rows.reduce((s,row)=>s+row.ev.filter(e=>e[0]==='skip').length,0);
   $('win').textContent='#'+m.win;
   $('how').textContent=(skips||voids?t('跳过 '+skips+' 个数字'+(voids?'，作废 '+voids+' 组':''),'skipped '+skips+' digit'+(skips===1?'':'s')+(voids?', crossed out '+voids+' group'+(voids===1?'':'s'):'')):t('一次读中','found on first try'))+(m.rows.length>1?t('，顺延到第 '+nf(m.rows[m.rows.length-1].round)+' 轮',', rolled over to round '+nf(m.rows[m.rows.length-1].round)):'');
   renderQueue(N,R);
-  $('note').innerHTML=t(`说明：页面中的 randomness 是 quicknet 第 ${R0}–${LAST} 轮的示例值，取自原示意页，对外展示前请点"核对"链接逐轮确认。时间按 quicknet 每 3 秒一轮推算，以菲律宾时间（UTC+8）显示；卖满时间为示例。`,`Note: the randomness values are samples for quicknet rounds ${R0}–${LAST}, taken from the original page. Please confirm each one with the "Check" links before showing this publicly. Times assume quicknet's 3-second rounds and are shown in Philippine time (UTC+8). Sell-out times are examples.`);
+  $('note').innerHTML=t(`说明：页面中的随机数 (randomness) 是 quicknet 第 ${R0}–${LAST} 轮的示例值，取自原示意页，对外展示前请点"核对"链接逐轮确认。时间按 quicknet 每 3 秒一轮推算，以菲律宾时间（UTC+8）显示；卖满时间为示例。`,`Note: the randomness values are samples for quicknet rounds ${R0}–${LAST}, taken from the original page. Please confirm each one with the "Check" links before showing this publicly. Times assume quicknet's 3-second rounds and are shown in Philippine time (UTC+8). Sell-out times are examples.`);
 }
 function renderQueue(N,R){
   const base=tOf(R-1);
