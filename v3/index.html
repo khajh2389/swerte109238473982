@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swerte10 demo v3.4</title>
+<title>Swerte10 demo v3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -707,7 +707,7 @@ function sheets(){
 const FLOWS=[['onboard','Sign in with Maya'],['join','Join a round'],['pay','Pay with Maya'],['draw','Watch a live draw'],['orders','My orders'],['claim','Claim a gift card'],['hiw','How it works'],['rules','Draw rules'],['free','Free entries & invite']];
 function render(){
  document.documentElement.lang='en';
- $('#gt').textContent='Swerte10 demo v3.4';$('#gp').textContent=T('₱10 per entry, pay and cash out with Maya, real prizes and gift cards. Jump to any core flow:');$('#gs').textContent=T('Demo build for internal review. Sample data, no real money, Maya payment simulated.');
+ $('#gt').textContent='Swerte10 demo v3';$('#gp').textContent=T('₱10 per entry, pay and cash out with Maya, real prizes and gift cards. Jump to any core flow:');$('#gs').textContent=T('Demo build for internal review. Sample data, no real money, Maya payment simulated.');
  $('#guide').innerHTML=FLOWS.map(([f,t])=>`<li><button data-a="jump" data-f="${f}">${T(t)}</button></li>`).join('');
  const tabs=['home','results','orders'],lbl={home:'Home',results:'Results',orders:'Orders'};const pend=S.wins.some(w=>w.st==='pending');
  let v='';const sc=S.scr;
