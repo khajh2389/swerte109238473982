@@ -56,6 +56,16 @@ th{font-size:14px;color:var(--muted);font-weight:700} td .mono{font-size:15px}
 /* rules */
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px} .rule b{display:block;margin-bottom:4px} .rule span{color:var(--muted);font-size:15.5px}
 .rule .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:14px;margin-right:6px}
+.trust{background:linear-gradient(180deg,#F4F8FF,var(--panel))}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.tbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tbox b{display:block;margin:4px 0 4px}.tbox span{color:var(--muted);font-size:15.5px}
+.tico{font-size:24px;line-height:1}
+.memlab{font-weight:700;font-size:15px;margin-bottom:8px}
+.memlist{display:flex;flex-wrap:wrap;gap:8px}
+.memlist span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14.5px;font-weight:500}
+.tlinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr}}
 .note{color:var(--muted);font-size:15px;margin:18px 0 0}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.lang{font-weight:700;flex:none}
 @media (max-width:760px){body{padding:16px;font-size:16px} h1{font-size:26px} .card{padding:18px 16px} .step{grid-template-columns:30px 1fr;gap:10px} .n{width:30px;height:30px} .rules{grid-template-columns:1fr} .c{width:20px;height:30px;font-size:16px} .hash .c{width:18px;height:26px;font-size:14px} .c.w{width:30px;height:40px;font-size:22px} .tag{white-space:normal;text-align:center} .strip.tr{gap:12px 8px}
@@ -69,6 +79,18 @@ th{font-size:14px;color:var(--muted);font-weight:700} td .mono{font-size:15px}
  <div class="rule"><b><span class="num">2</span><span id="r2t"></span></b><span id="r2"></span></div>
  <div class="rule"><b><span class="num">3</span><span id="r3t"></span></b><span id="r3"></span></div>
 </div>
+
+<section class="card trust">
+  <div class="hd"><h2 id="tt"></h2></div>
+  <p id="tp"></p>
+  <div class="tgrid">
+    <div class="tbox"><div class="tico">🌐</div><b id="t1t"></b><span id="t1"></span></div>
+    <div class="tbox"><div class="tico">🔒</div><b id="t2t"></b><span id="t2"></span></div>
+    <div class="tbox"><div class="tico">📜</div><b id="t3t"></b><span id="t3"></span></div>
+  </div>
+  <div class="mem"><div class="memlab" id="ml"></div><div class="memlist" id="mlist"></div></div>
+  <div class="tlinks" id="tl2"></div>
+</section>
 
 <section class="card ask">
   <label for="n" id="asklab"></label>
@@ -157,6 +179,17 @@ function statics(){
   $('r2').innerHTML=t('不可能是票号第一位的数字，<strong>跳过</strong>；凑够位数却没有这张票，这一组<strong>作废</strong>。读到的第一张真实存在的票就<strong>中奖</strong>。','A number that cannot start a ticket is <strong>skipped</strong>. If a full group of digits is not a real ticket, it is <strong>crossed out</strong>. The first real ticket you reach <strong>wins</strong>.');
   $('r3t').textContent=t('读不出，就顺延','No ticket? Roll over');
   $('r3').textContent=t('整串读完还没有，就改用下一个还没被其他期次用过的轮次（约 3 秒后），直接用它的随机数 (randomness) 再读。末尾凑不满一组的数字丢掉。','If the whole string has no ticket, use the next drand round not used by another round (about 3 seconds later) and read its randomness the same way. Leftover digits at the end that don\u2019t fill a group are dropped.');
+  $('tt').textContent=t('drand 是什么？为什么可信','What is drand, and why trust it?');
+  $('tp').textContent=t('drand 是一个全世界公开的"摇号机"，专门产生谁都无法预测、也无法操控的随机数。它不属于 Swerte10，也不属于任何一家公司。','drand is a public "lottery machine" for the whole world. It produces random numbers that nobody can predict or control. It does not belong to Swerte10 or to any single company.');
+  $('t1t').textContent=t('十几家独立机构共同运行','Run by over a dozen independent organizations');
+  $('t1').textContent=t('由"熵联盟"（League of Entropy）运行，成员包括互联网公司、区块链基金会和多所大学，分布在世界各地，互不隶属。','It is run by the League of Entropy: internet companies, blockchain foundations and universities around the world, none of which control the others.');
+  $('t2t').textContent=t('没有一家能单独作弊','No single member can cheat');
+  $('t2').textContent=t('每个随机数都要由足够多的成员一起"签名"才能生成。只要大多数成员是诚实的，任何一家，包括 Swerte10，都无法提前知道或改动结果。','Each number needs enough members to sign it together. As long as most members are honest, no one, including Swerte10, can know it in advance or change it.');
+  $('t3t').textContent=t('多年稳定运行，永久公开','Running for years, publicly archived');
+  $('t3').textContent=t('2019 年成立，2020 年起正式提供服务，是免费的公共服务。去中心化存储网络 Filecoin 也用它来决定出块顺序。每一轮随机数都永久存档，谁都能随时查。','Formed in 2019 and in production since 2020 as a free public service. The Filecoin storage network uses it too. Every round is kept on public record for anyone to look up.');
+  $('ml').textContent=t('部分运行机构（主网成员）：','Some of the organizations that run it (mainnet members):');
+  $('mlist').innerHTML=['Cloudflare','Ethereum Foundation','Protocol Labs','EPFL','UCL','University of Chile','ChainSafe','Automata Network','DIA','QRL','Emerald Onion'].map(x=>`<span>${x}</span>`).join('');
+  $('tl2').innerHTML=`<a href="https://drand.love" target="_blank" rel="noopener">${t('drand 官网 ↗','drand website ↗')}</a><a href="https://www.drand.love/loe" target="_blank" rel="noopener">${t('熵联盟成员名单 ↗','League of Entropy members ↗')}</a><a href="https://www.cloudflare.com/leagueofentropy/" target="_blank" rel="noopener">${t('Cloudflare 介绍页 ↗','Cloudflare\u2019s page ↗')}</a>`;
   $('asklab').textContent=t('这一期一共多少份？','How many entries in this round?');
   $('next').textContent=t('换一个卖满时间','Try another sell-out time');
   $('miss').textContent=t('看一次读不出的','Show a rollover');
