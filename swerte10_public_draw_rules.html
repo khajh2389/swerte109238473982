@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Swerte10 Draw Rules Demo</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Swerte10 Public Draw Rules</title>
 <meta name="claude:search" content="Swerte10 开奖规则说明图（修订版）：卖满后使用 drand 的下一轮随机数，每一轮只开一期，去掉字母只留数字，从左到右对票号，读到的第一张真实存在的票就是中奖号。含卖满时间线、跳过和作废的逐步演示、读不出时顺延、多期同时卖满时如何分配轮次，以及去 drand 官网核对的链接。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -172,6 +172,7 @@ const firstTxt=(L)=>L===9?t('什么数字都可以','can be any number'):L===0?t
 function statics(){
   document.documentElement.lang=t('zh-CN','en');
   $('h1').textContent=t('Swerte10 公开抽奖规则','Swerte10 Public Draw Rules');
+  document.title=t('Swerte10 公开抽奖规则','Swerte10 Public Draw Rules');
   $('lang').textContent=t('English','中文');
   $('sub').innerHTML=t('不用算数。卖满后取 drand 的<strong>下一轮</strong>随机数，去掉字母，从左到右读数字，读到的第一张真实存在的票就是中奖号。每一轮 drand 只开一期。','No maths needed. When a round sells out, we take drand\x27s <strong>next</strong> random number, drop the letters and read the numbers left to right. The first ticket that actually exists wins. Each drand round is used for one round only.');
   $('r1t').textContent=t('卖满后，用下一轮','After sell-out, use the next round');
